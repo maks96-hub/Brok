@@ -192,7 +192,8 @@ chips.forEach((c) => c.addEventListener("click", () => {
 }));
 const RU_MSG = {
   "of.errName": "Введите имя.", "of.errPhone": "Введите корректный номер телефона.",
-  "of.errSend": "Не удалось отправить заявку. Попробуйте ещё раз или напишите нам в Telegram или WhatsApp.", "of.sending": "Отправляем…",
+  "of.errSend": "Сервер формы не отвечает. Отправьте эту же заявку в WhatsApp в одно касание — данные уже заполнены.", "of.sending": "Отправляем…",
+  "of.wa": "Здравствуйте! Заявка на консультацию с сайта.\nИмя: {name}\nТелефон: {phone}\nУслуга: {type}\nЗадача: {msg}",
 };
 const tr = (k) => (DICT[document.documentElement.lang] || RU_MSG)[k] || RU_MSG[k];
 const FORM_ENDPOINT = "https://formsubmit.co/ajax/xalilov2002.r@gmail.com";
@@ -200,7 +201,8 @@ const orderForm = document.getElementById("orderForm");
 const ofError = document.getElementById("ofError");
 const ofSubmit = document.getElementById("ofSubmit");
 const showErr = (msg, el) => { ofError.textContent = msg; ofError.hidden = false; if (el) { el.classList.add("invalid"); el.focus(); } };
-orderForm.querySelectorAll("input").forEach((i) => i.addEventListener("input", () => { i.classList.remove("invalid"); ofError.hidden = true; }));
+const ofWa = document.getElementById("ofWa");
+orderForm.querySelectorAll("input").forEach((i) => i.addEventListener("input", () => { i.classList.remove("invalid"); ofError.hidden = true; ofWa.hidden = true; }));
 orderForm.addEventListener("submit", async (e) => {
   e.preventDefault();
   if (orderForm.elements._honey.value) return;
@@ -213,9 +215,11 @@ orderForm.addEventListener("submit", async (e) => {
   ofError.hidden = true;
   const label = ofSubmit.innerHTML;
   ofSubmit.disabled = true; ofSubmit.innerHTML = `<span>${tr("of.sending")}</span>`;
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 15000);
   try {
     const res = await fetch(FORM_ENDPOINT, {
-      method: "POST",
+      method: "POST", signal: ctrl.signal,
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify({
         _subject: `Новая заявка с сайта BROK Studio — ${name}`, _template: "table", _captcha: "false",
@@ -227,8 +231,13 @@ orderForm.addEventListener("submit", async (e) => {
     orderForm.querySelector(".order__fields").hidden = true;
     document.getElementById("ofDone").hidden = false;
   } catch (err) {
+    const text = tr("of.wa").replace("{name}", name).replace("{phone}", phone).replace("{type}", type).replace("{msg}", msg || "—");
+    ofWa.href = "https://wa.me/37360299020?text=" + encodeURIComponent(text);
     showErr(tr("of.errSend"));
+    ofWa.hidden = false;
     ofSubmit.disabled = false; ofSubmit.innerHTML = label;
+  } finally {
+    clearTimeout(timer);
   }
 });
 

@@ -534,3 +534,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .privacy__ok { margin-top: 26px; width: 100%; }
 @media (max-width: 560px) { .privacy__inner { padding: 28px 20px 22px; } .footer { flex-direction: column; align-items: flex-start; } }
 .order__fields[hidden] { display: none; }
+.order__wa { width: 100%; margin-top: 4px; border-color: rgba(94,224,138,.5); }
+.order__wa[hidden] { display: none; }
+.order__wa::before { background: #5ee08a; }
