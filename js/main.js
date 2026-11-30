@@ -1,0 +1,308 @@
+import * as THREE from "three";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+
+const isTouch = matchMedia("(hover: none)").matches;
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------------- Preloader ---------------- */
+document.body.classList.add("loading");
+const bar = document.getElementById("preloaderBar");
+const count = document.getElementById("preloaderCount");
+let p = 0;
+const loadTimer = setInterval(() => {
+  p = Math.min(100, p + Math.random() * 12 + 3);
+  bar.style.width = p + "%";
+  count.textContent = Math.floor(p);
+  if (p >= 100) {
+    clearInterval(loadTimer);
+    setTimeout(() => {
+      document.getElementById("preloader").classList.add("done");
+      document.body.classList.remove("loading");
+      document.querySelector(".hero").classList.add("is-ready");
+    }, 300);
+  }
+}, 70);
+
+/* ---------------- Cursor ---------------- */
+if (!isTouch) {
+  const cursor = document.getElementById("cursor");
+  const dot = document.getElementById("cursorDot");
+  let mx = innerWidth / 2, my = innerHeight / 2, cx = mx, cy = my;
+  addEventListener("mousemove", (e) => {
+    mx = e.clientX; my = e.clientY;
+    dot.style.transform = `translate(${mx}px, ${my}px)`;
+  });
+  (function loop() {
+    cx += (mx - cx) * 0.15; cy += (my - cy) * 0.15;
+    cursor.style.transform = `translate(${cx}px, ${cy}px)`;
+    requestAnimationFrame(loop);
+  })();
+  document.querySelectorAll("a, button, .work, .service").forEach((el) => {
+    el.addEventListener("mouseenter", () => cursor.classList.add("hover"));
+    el.addEventListener("mouseleave", () => cursor.classList.remove("hover"));
+  });
+
+  /* Magnetic */
+  document.querySelectorAll(".magnetic").forEach((el) => {
+    el.style.transition = "transform .6s cubic-bezier(.19,1,.22,1)";
+    el.addEventListener("mousemove", (e) => {
+      const r = el.getBoundingClientRect();
+      const x = e.clientX - r.left - r.width / 2;
+      const y = e.clientY - r.top - r.height / 2;
+      el.style.transform = `translate(${x * 0.3}px, ${y * 0.4}px)`;
+    });
+    el.addEventListener("mouseleave", () => (el.style.transform = ""));
+  });
+
+  /* 3D tilt + spotlight */
+  document.querySelectorAll(".tilt").forEach((el) => {
+    el.addEventListener("mousemove", (e) => {
+      const r = el.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width;
+      const py = (e.clientY - r.top) / r.height;
+      el.style.setProperty("--mx", px * 100 + "%");
+      el.style.setProperty("--my", py * 100 + "%");
+      el.style.transform = `rotateY(${(px - 0.5) * 14}deg) rotateX(${(0.5 - py) * 14}deg)`;
+    });
+    el.addEventListener("mouseleave", () => (el.style.transform = ""));
+  });
+}
+
+/* ---------------- Header ---------------- */
+const header = document.getElementById("header");
+let lastY = 0;
+addEventListener("scroll", () => {
+  const y = scrollY;
+  header.classList.toggle("scrolled", y > 40);
+  header.classList.toggle("hidden", y > lastY && y > 400 && !nav.classList.contains("open"));
+  lastY = y;
+}, { passive: true });
+
+const burger = document.getElementById("burger");
+const nav = document.getElementById("nav");
+burger.addEventListener("click", () => {
+  burger.classList.toggle("open");
+  nav.classList.toggle("open");
+});
+nav.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => {
+  burger.classList.remove("open"); nav.classList.remove("open");
+}));
+
+/* ---------------- Reveal on scroll ---------------- */
+const io = new IntersectionObserver((entries) => {
+  entries.forEach((en) => {
+    if (en.isIntersecting) {
+      en.target.classList.add("in");
+      en.target.querySelectorAll(".word").forEach((w) => w.classList.add("in"));
+      io.unobserve(en.target);
+    }
+  });
+}, { threshold: 0.15, rootMargin: "0px 0px -50px 0px" });
+document.querySelectorAll(".reveal-up, .step, .contact__title").forEach((el, i) => {
+  if (el.classList.contains("reveal-up")) el.style.transitionDelay = (i % 4) * 0.08 + "s";
+  io.observe(el);
+});
+
+/* ---------------- Word-by-word text light ---------------- */
+document.querySelectorAll(".split-words").forEach((el) => {
+  const walk = (node) => {
+    [...node.childNodes].forEach((n) => {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach((part) => {
+          if (!part.trim()) return frag.append(part);
+          const s = document.createElement("span");
+          s.className = "w"; s.textContent = part; frag.append(s);
+        });
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1) walk(n);
+    });
+  };
+  walk(el);
+  const words = el.querySelectorAll(".w");
+  const update = () => {
+    const r = el.getBoundingClientRect();
+    const progress = (innerHeight * 0.85 - r.top) / (r.height + innerHeight * 0.35);
+    const lit = Math.floor(Math.max(0, Math.min(1, progress)) * words.length);
+    words.forEach((w, i) => w.classList.toggle("lit", i < lit));
+  };
+  addEventListener("scroll", update, { passive: true });
+  update();
+});
+
+/* ---------------- Counters ---------------- */
+const cio = new IntersectionObserver((entries) => {
+  entries.forEach((en) => {
+    if (!en.isIntersecting) return;
+    const el = en.target, to = +el.dataset.to, t0 = performance.now(), dur = 2000;
+    const tick = (t) => {
+      const k = Math.min(1, (t - t0) / dur);
+      el.textContent = Math.round(to * (1 - Math.pow(1 - k, 4)));
+      if (k < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+    cio.unobserve(el);
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll(".counter").forEach((c) => cio.observe(c));
+
+/* ---------------- Filters ---------------- */
+document.querySelectorAll(".filter").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".filter").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    const f = btn.dataset.filter;
+    document.querySelectorAll(".work").forEach((w) => {
+      const show = f === "all" || w.dataset.cat === f;
+      w.classList.toggle("hide", !show);
+      if (show) { w.classList.remove("in"); requestAnimationFrame(() => requestAnimationFrame(() => w.classList.add("in"))); }
+    });
+  });
+});
+
+/* ---------------- 3D: Hero ---------------- */
+function heroScene() {
+  const canvas = document.getElementById("hero3d");
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
+  camera.position.set(0, 0, 9);
+  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+
+  // Env-like lighting
+  scene.add(new THREE.AmbientLight(0xffffff, 0.25));
+  const key = new THREE.DirectionalLight(0xfff1d0, 3); key.position.set(5, 5, 5); scene.add(key);
+  const rim = new THREE.PointLight(0xd4af6a, 60, 30); rim.position.set(-5, -2, 3); scene.add(rim);
+  const back = new THREE.PointLight(0x6a7cff, 25, 30); back.position.set(3, -4, -4); scene.add(back);
+
+  const group = new THREE.Group();
+  scene.add(group);
+
+  // Gold torus knot
+  const goldMat = new THREE.MeshStandardMaterial({ color: 0xd4af6a, metalness: 1, roughness: 0.22 });
+  const knot = new THREE.Mesh(new THREE.TorusKnotGeometry(1.3, 0.38, 260, 40, 2, 3), goldMat);
+  group.add(knot);
+
+  // Glass-like wire icosahedron
+  const ico = new THREE.Mesh(
+    new THREE.IcosahedronGeometry(2.6, 1),
+    new THREE.MeshBasicMaterial({ color: 0xd4af6a, wireframe: true, transparent: true, opacity: 0.12 })
+  );
+  group.add(ico);
+
+  // Orbiting small spheres
+  const orbs = [];
+  for (let i = 0; i < 6; i++) {
+    const m = new THREE.Mesh(new THREE.SphereGeometry(0.08 + Math.random() * 0.08, 24, 24), goldMat);
+    m.userData = { r: 3 + Math.random() * 0.8, s: 0.2 + Math.random() * 0.4, o: Math.random() * 6.28, tilt: Math.random() * 1.2 - 0.6 };
+    group.add(m); orbs.push(m);
+  }
+
+  // Particles
+  const N = 1400, pos = new Float32Array(N * 3);
+  for (let i = 0; i < N; i++) {
+    const r = 6 + Math.random() * 14, th = Math.random() * Math.PI * 2, ph = Math.acos(2 * Math.random() - 1);
+    pos[i * 3] = r * Math.sin(ph) * Math.cos(th);
+    pos[i * 3 + 1] = r * Math.sin(ph) * Math.sin(th);
+    pos[i * 3 + 2] = r * Math.cos(ph) - 6;
+  }
+  const pg = new THREE.BufferGeometry(); pg.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+  const points = new THREE.Points(pg, new THREE.PointsMaterial({ color: 0xe8cf95, size: 0.035, transparent: true, opacity: 0.8 }));
+  scene.add(points);
+
+  const resize = () => {
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h; camera.updateProjectionMatrix();
+    const mobile = w < 860;
+    group.position.set(mobile ? 0 : 2.6, mobile ? 1.6 : 0, 0);
+    group.scale.setScalar(mobile ? 0.6 : 1);
+  };
+  addEventListener("resize", resize); resize();
+
+  let tx = 0, ty = 0, mx = 0, my = 0;
+  addEventListener("mousemove", (e) => { tx = e.clientX / innerWidth - 0.5; ty = e.clientY / innerHeight - 0.5; });
+
+  let visible = true;
+  new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(canvas);
+
+  const clock = new THREE.Clock();
+  (function render() {
+    requestAnimationFrame(render);
+    if (!visible) return;
+    const t = clock.getElapsedTime() * (reduced ? 0.1 : 1);
+    mx += (tx - mx) * 0.05; my += (ty - my) * 0.05;
+    const sc = Math.min(scrollY / innerHeight, 1);
+    knot.rotation.x = t * 0.25 + my * 0.8;
+    knot.rotation.y = t * 0.35 + mx * 0.8;
+    ico.rotation.x = -t * 0.1; ico.rotation.y = -t * 0.15;
+    group.position.y += ((innerWidth < 860 ? 1.6 : 0) + sc * 2 - group.position.y) * 0.1;
+    group.rotation.z = sc * 0.6;
+    orbs.forEach((o) => {
+      const d = o.userData, a = t * d.s + d.o;
+      o.position.set(Math.cos(a) * d.r, Math.sin(a) * d.r * d.tilt, Math.sin(a) * d.r);
+    });
+    points.rotation.y = t * 0.02 + mx * 0.2;
+    points.rotation.x = my * 0.2;
+    rim.position.x = -5 + Math.sin(t) * 2;
+    renderer.render(scene, camera);
+  })();
+}
+
+/* ---------------- 3D: Contact wave ---------------- */
+function contactScene() {
+  const canvas = document.getElementById("contact3d");
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 100);
+  camera.position.set(0, 3.5, 9); camera.lookAt(0, 0, 0);
+
+  const geo = new THREE.PlaneGeometry(30, 20, 120, 80);
+  geo.rotateX(-Math.PI / 2);
+  const mat = new THREE.ShaderMaterial({
+    transparent: true,
+    uniforms: { uTime: { value: 0 }, uColor: { value: new THREE.Color(0xd4af6a) } },
+    vertexShader: `
+      uniform float uTime; varying float vH;
+      void main(){
+        vec3 p = position;
+        float h = sin(p.x*0.5 + uTime)*0.5 + sin(p.z*0.6 + uTime*0.8)*0.4 + sin((p.x+p.z)*0.3 - uTime*0.6)*0.6;
+        p.y += h; vH = h;
+        vec4 mv = modelViewMatrix * vec4(p,1.0);
+        gl_PointSize = (2.0 + h) * (12.0 / -mv.z);
+        gl_Position = projectionMatrix * mv;
+      }`,
+    fragmentShader: `
+      uniform vec3 uColor; varying float vH;
+      void main(){
+        float d = length(gl_PointCoord - 0.5);
+        if (d > 0.5) discard;
+        gl_FragColor = vec4(uColor * (0.6 + vH*0.4), (1.0 - d*2.0) * (0.55 + vH*0.35));
+      }`,
+  });
+  const pts = new THREE.Points(geo, mat);
+  pts.position.y = -2;
+  scene.add(pts);
+
+  const resize = () => {
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h; camera.updateProjectionMatrix();
+  };
+  addEventListener("resize", resize); resize();
+
+  let visible = false;
+  new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(canvas);
+  const clock = new THREE.Clock();
+  (function render() {
+    requestAnimationFrame(render);
+    if (!visible) return;
+    mat.uniforms.uTime.value = clock.getElapsedTime() * (reduced ? 0.1 : 1);
+    renderer.render(scene, camera);
+  })();
+}
+
+try { heroScene(); contactScene(); } catch (e) { console.warn("WebGL unavailable", e); }

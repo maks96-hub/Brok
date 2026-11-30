@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BROK — Digital Studio</title>
+  <meta name="description" content="Портфолио: сайты, боты и дизайн премиального уровня." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Preloader -->
+  <div class="preloader" id="preloader">
+    <div class="preloader__logo">BROK</div>
+    <div class="preloader__bar"><span id="preloaderBar"></span></div>
+    <div class="preloader__count" id="preloaderCount">0</div>
+  </div>
+
+  <!-- Custom cursor -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+
+  <!-- Grain overlay -->
+  <div class="grain"></div>
+
+  <!-- Header -->
+  <header class="header" id="header">
+    <a href="#top" class="logo magnetic">BROK<span>.</span></a>
+    <nav class="nav" id="nav">
+      <a href="#about" class="nav__link">Обо мне</a>
+      <a href="#services" class="nav__link">Услуги</a>
+      <a href="#works" class="nav__link">Работы</a>
+      <a href="#process" class="nav__link">Процесс</a>
+      <a href="#contact" class="nav__link">Контакты</a>
+    </nav>
+    <a href="#contact" class="btn btn--ghost magnetic header__cta"><span>Обсудить проект</span></a>
+    <button class="burger" id="burger" aria-label="Меню"><span></span><span></span></button>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <canvas id="hero3d" class="hero__canvas"></canvas>
+      <div class="hero__glow"></div>
+      <div class="hero__content">
+        <p class="eyebrow reveal-up"><span class="dot"></span> Доступен для новых проектов — 2026</p>
+        <h1 class="hero__title">
+          <span class="line"><span class="word">Создаю</span></span>
+          <span class="line"><span class="word italic gold">цифровую</span></span>
+          <span class="line"><span class="word">роскошь</span></span>
+        </h1>
+        <p class="hero__sub reveal-up">Сайты, Telegram-боты и дизайн премиального уровня — для брендов, которые не согласны на «обычно».</p>
+        <div class="hero__actions reveal-up">
+          <a href="#works" class="btn btn--gold magnetic"><span>Смотреть работы</span></a>
+          <a href="#contact" class="btn btn--ghost magnetic"><span>Связаться</span></a>
+        </div>
+      </div>
+      <div class="hero__meta">
+        <div><span class="muted">Специализация</span><b>Web · Bots · Design</b></div>
+        <div><span class="muted">Локация</span><b>Работаю по всему миру</b></div>
+      </div>
+      <div class="scroll-hint"><span>Scroll</span><i></i></div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee-wrap"><div class="marquee">
+      <div class="marquee__track">
+        <span>Веб-сайты</span><em>✦</em><span>Telegram-боты</span><em>✦</em><span>UI/UX дизайн</span><em>✦</em><span>Брендинг</span><em>✦</em><span>3D & Motion</span><em>✦</em><span>Лендинги</span><em>✦</em>
+        <span>Веб-сайты</span><em>✦</em><span>Telegram-боты</span><em>✦</em><span>UI/UX дизайн</span><em>✦</em><span>Брендинг</span><em>✦</em><span>3D & Motion</span><em>✦</em><span>Лендинги</span><em>✦</em>
+      </div>
+    </div></div>
+
+    <!-- ABOUT -->
+    <section class="section about" id="about">
+      <div class="section__label reveal-up">( 01 ) — Обо мне</div>
+      <h2 class="about__text split-words">
+        Я превращаю идеи в <i class="gold">digital-продукты</i>, которые выглядят дорого, работают безупречно и <i class="gold">продают</i>. Каждый проект — это внимание к деталям, чистый код и дизайн без компромиссов.
+      </h2>
+      <div class="stats">
+        <div class="stat reveal-up"><b class="counter" data-to="50">0</b><span>+</span><p>Завершённых проектов</p></div>
+        <div class="stat reveal-up"><b class="counter" data-to="30">0</b><span>+</span><p>Довольных клиентов</p></div>
+        <div class="stat reveal-up"><b class="counter" data-to="3">0</b><span>+</span><p>Года опыта</p></div>
+        <div class="stat reveal-up"><b class="counter" data-to="100">0</b><span>%</span><p>Внимания к деталям</p></div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="section services" id="services">
+      <div class="section__head">
+        <div class="section__label reveal-up">( 02 ) — Услуги</div>
+        <h2 class="section__title reveal-up">Что я <i class="gold">делаю</i></h2>
+      </div>
+      <div class="services__list">
+        <article class="service tilt reveal-up">
+          <div class="service__num">01</div>
+          <div class="service__icon">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="9" width="38" height="30" rx="3"/><path d="M5 17h38M11 13h.01M15 13h.01M19 13h.01M14 26l-4 4 4 4M34 26l4 4-4 4M27 23l-6 14"/></svg>
+          </div>
+          <h3>Веб-сайты</h3>
+          <p>Лендинги, корпоративные сайты и интернет-магазины с анимациями, 3D и идеальной адаптивностью.</p>
+          <ul><li>Landing page</li><li>Корпоративные</li><li>E-commerce</li></ul>
+        </article>
+        <article class="service tilt reveal-up">
+          <div class="service__num">02</div>
+          <div class="service__icon">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="10" y="14" width="28" height="24" rx="6"/><path d="M24 14V8M24 8h.01M18 24h.01M30 24h.01M19 31h10M6 24v6M42 24v6"/><circle cx="24" cy="7" r="2"/></svg>
+          </div>
+          <h3>Telegram-боты</h3>
+          <p>Умные боты для продаж, записи, поддержки и автоматизации бизнеса — с оплатой и админ-панелью.</p>
+          <ul><li>Продажи</li><li>Автоматизация</li><li>Mini Apps</li></ul>
+        </article>
+        <article class="service tilt reveal-up">
+          <div class="service__num">03</div>
+          <div class="service__icon">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M24 6l5 13h13l-10.5 8 4 13L24 32l-11.5 8 4-13L6 19h13z"/></svg>
+          </div>
+          <h3>Дизайн</h3>
+          <p>UI/UX, айдентика, логотипы и визуал для соцсетей — стиль, который запоминается с первого взгляда.</p>
+          <ul><li>UI/UX</li><li>Брендинг</li><li>Соцсети</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- WORKS -->
+    <section class="section works" id="works">
+      <div class="section__head">
+        <div class="section__label reveal-up">( 03 ) — Избранные работы</div>
+        <h2 class="section__title reveal-up">Портфолио</h2>
+        <div class="filters reveal-up" id="filters">
+          <button class="filter active" data-filter="all">Все</button>
+          <button class="filter" data-filter="web">Сайты</button>
+          <button class="filter" data-filter="bot">Боты</button>
+          <button class="filter" data-filter="design">Дизайн</button>
+        </div>
+      </div>
+      <div class="works__grid" id="worksGrid">
+        <a href="#" class="work work--wide reveal-up" data-cat="web">
+          <div class="work__media" style="--g1:#1a1408;--g2:#c9a24a"><div class="work__shape s1"></div></div>
+          <div class="work__info"><span>Сайт · 2026</span><h3>Aurum Estate</h3><p>Премиальная недвижимость</p></div>
+          <div class="work__arrow">↗</div>
+        </a>
+        <a href="#" class="work reveal-up" data-cat="bot">
+          <div class="work__media" style="--g1:#0b1220;--g2:#4a7cc9"><div class="work__shape s2"></div></div>
+          <div class="work__info"><span>Бот · 2026</span><h3>Concierge Bot</h3><p>Бронирование и оплата в Telegram</p></div>
+          <div class="work__arrow">↗</div>
+        </a>
+        <a href="#" class="work reveal-up" data-cat="design">
+          <div class="work__media" style="--g1:#1a0b14;--g2:#c94a7c"><div class="work__shape s3"></div></div>
+          <div class="work__info"><span>Дизайн · 2026</span><h3>Noir Atelier</h3><p>Айдентика модного бренда</p></div>
+          <div class="work__arrow">↗</div>
+        </a>
+        <a href="#" class="work reveal-up" data-cat="web">
+          <div class="work__media" style="--g1:#081a14;--g2:#4ac99a"><div class="work__shape s4"></div></div>
+          <div class="work__info"><span>Сайт · 2025</span><h3>Verde Spa</h3><p>Лендинг SPA-курорта</p></div>
+          <div class="work__arrow">↗</div>
+        </a>
+        <a href="#" class="work work--wide reveal-up" data-cat="design">
+          <div class="work__media" style="--g1:#14081a;--g2:#9a4ac9"><div class="work__shape s5"></div></div>
+          <div class="work__info"><span>UI/UX · 2025</span><h3>Velvet App</h3><p>Мобильное приложение для клуба</p></div>
+          <div class="work__arrow">↗</div>
+        </a>
+        <a href="#" class="work reveal-up" data-cat="bot">
+          <div class="work__media" style="--g1:#1a1208;--g2:#e0b25a"><div class="work__shape s6"></div></div>
+          <div class="work__info"><span>Бот · 2025</span><h3>Crypto Signals</h3><p>Аналитика и подписки</p></div>
+          <div class="work__arrow">↗</div>
+        </a>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="section process" id="process">
+      <div class="section__head">
+        <div class="section__label reveal-up">( 04 ) — Процесс</div>
+        <h2 class="section__title reveal-up">Как я <i class="gold">работаю</i></h2>
+      </div>
+      <div class="process__list">
+        <div class="step reveal-up"><span class="step__n">01</span><h3>Бриф</h3><p>Разбираемся в задаче, целях и аудитории. Собираю референсы.</p></div>
+        <div class="step reveal-up"><span class="step__n">02</span><h3>Дизайн</h3><p>Создаю концепцию и макеты. Согласовываем каждый экран.</p></div>
+        <div class="step reveal-up"><span class="step__n">03</span><h3>Разработка</h3><p>Пишу чистый код, добавляю анимации и интеграции.</p></div>
+        <div class="step reveal-up"><span class="step__n">04</span><h3>Запуск</h3><p>Тестирую, публикую и остаюсь на связи после релиза.</p></div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section contact" id="contact">
+      <canvas id="contact3d" class="contact__canvas"></canvas>
+      <div class="section__label reveal-up">( 05 ) — Контакты</div>
+      <h2 class="contact__title">
+        <span class="line"><span class="word">Давайте создадим</span></span>
+        <span class="line"><span class="word italic gold">что-то великое</span></span>
+      </h2>
+      <a href="mailto:hello@example.com" class="contact__mail magnetic">hello@example.com</a>
+      <div class="contact__socials">
+        <a href="#" class="social magnetic">Telegram</a>
+        <a href="#" class="social magnetic">Instagram</a>
+        <a href="#" class="social magnetic">Behance</a>
+        <a href="#" class="social magnetic">GitHub</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© 2026 BROK. Все права защищены.</span>
+    <a href="#top" class="magnetic">Наверх ↑</a>
+  </footer>
+
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
+  </script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
