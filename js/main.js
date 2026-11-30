@@ -196,7 +196,7 @@ const RU_MSG = {
   "of.wa": "Здравствуйте! Заявка на консультацию с сайта.\nИмя: {name}\nТелефон: {phone}\nУслуга: {type}\nЗадача: {msg}",
 };
 const tr = (k) => (DICT[document.documentElement.lang] || RU_MSG)[k] || RU_MSG[k];
-const FORM_ENDPOINT = "https://formsubmit.co/ajax/xalilov2002.r@gmail.com";
+const FORM_ENDPOINT = "/api/lead";
 const orderForm = document.getElementById("orderForm");
 const ofError = document.getElementById("ofError");
 const ofSubmit = document.getElementById("ofSubmit");
@@ -222,12 +222,11 @@ orderForm.addEventListener("submit", async (e) => {
       method: "POST", signal: ctrl.signal,
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify({
-        _subject: `Новая заявка с сайта BROK Studio — ${name}`, _template: "table", _captcha: "false",
-        "Имя": name, "Телефон": phone, "Услуга": type, "Задача": msg || "—", "Язык сайта": document.documentElement.lang.toUpperCase(),
+        name, phone, type, msg, lang: document.documentElement.lang, _honey: orderForm.elements._honey.value,
       }),
     });
     const data = await res.json().catch(() => ({}));
-    if (!res.ok || String(data.success) === "false") throw new Error(data.message || res.status);
+    if (!res.ok || !data.ok) throw new Error(data.error || res.status);
     orderForm.querySelector(".order__fields").hidden = true;
     document.getElementById("ofDone").hidden = false;
   } catch (err) {
