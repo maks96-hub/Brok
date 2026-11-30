@@ -110,5 +110,9 @@ export const RO = {
   "srv.app": "Aplicații",
   "srv.4": "Aplicații mobile și web pentru iOS și Android: de la idee și design până la publicare.",
   "mq.app": "Aplicații",
-  "of.app": "Aplicație"
+  "of.app": "Aplicație",
+  "ct.go.chat": "Deschide chatul",
+  "ct.go.call": "Sună acum",
+  "ct.go.mail": "Scrie un email",
+  "ct.hint": "Apăsați pe messengerul dorit — chatul cu noi se deschide imediat. Nu trebuie să introduceți numărul."
 };

@@ -458,3 +458,14 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .nav__link { font-size: 32px; }
   .nav__link::before { top: 6px; }
 }
+
+/* Contact hint + action lines */
+.contacts__hint { display: flex; align-items: center; gap: 10px; margin-top: 18px; font-size: 15px; line-height: 1.45; color: #d9d2c3; }
+.contacts__tap { flex: none; display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: rgba(212,175,106,.12); border: 1px solid rgba(212,175,106,.35); color: var(--gold); animation: tap 1.8s ease-in-out infinite; }
+@keyframes tap { 0%,100% { transform: translateY(0); } 50% { transform: translateY(4px) scale(.94); } }
+.contact-card { position: relative; }
+.contact-card__go { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 13px; font-weight: 600; color: var(--gold); transition: color .4s; }
+.contact-card__go i { font-style: normal; transition: transform .4s var(--ease); }
+.contact-card:hover .contact-card__go { color: #0b0904; }
+.contact-card:hover .contact-card__go i { transform: translateX(4px); }
+.contact-card::after { content: ""; position: absolute; top: 18px; right: 18px; width: 8px; height: 8px; border-radius: 50%; background: #5ee08a; box-shadow: 0 0 0 0 rgba(94,224,138,.6); animation: pulse 2s infinite; }
