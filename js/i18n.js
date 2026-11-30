@@ -63,6 +63,6 @@ export const RO = {
   "free.p": "Discutăm sarcina, termenele și costul. Fără nicio obligație.",
   "ct.phone": "Telefon",
   "ct.mail": "Email",
-  "ft.rights": "© 2026 BROK. Toate drepturile rezervate.",
+  "ft.rights": "© 2026 BROK Studio. Toate drepturile rezervate.",
   "ft.top": "Sus ↑"
 };

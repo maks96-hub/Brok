@@ -141,7 +141,7 @@ const i18nEls = document.querySelectorAll("[data-i18n]");
 i18nEls.forEach((el) => (el._ru = el.innerHTML));
 const META = {
   ru: { title: document.title, desc: document.querySelector('meta[name="description"]').content },
-  ro: { title: "BROK — Studio digital", desc: "Portofoliu: site-uri, boți și design de nivel premium." },
+  ro: { title: "BROK Studio — site-uri, boți, design", desc: "Portofoliu: site-uri, boți și design de nivel premium." },
 };
 function setLang(lang) {
   if (lang !== "ro") lang = "ru";
