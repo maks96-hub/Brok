@@ -66,7 +66,7 @@ export const RO = {
   "ft.rights": "© 2026 BROK Studio. Toate drepturile rezervate.",
   "ft.top": "Sus ↑",
   "st.1": "Adaptare pentru telefoane și tablete",
-  "st.2": "Limbi pe site — RO și RU",
+  "st.2": "Site-uri în orice limbă — română, rusă, engleză și altele",
   "st.cur": " lei",
   "st.3": "Costul consultației",
   "st.4": "Lucru direct, fără intermediari",
