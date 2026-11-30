@@ -244,11 +244,14 @@
         <span class="line"><span class="word italic gold" data-i18n="ct.2">ваш проект</span></span>
       </h2>
       <div class="contact__grid">
-      <form class="order reveal-up" id="orderForm">
-        <b class="order__title" data-i18n="of.title">Быстрая заявка</b>
-        <p class="order__sub" data-i18n="of.sub">Заполните за 20 секунд — сообщение откроется в WhatsApp</p>
+      <form class="order reveal-up" id="orderForm" novalidate>
+        <div class="order__fields">
+        <b class="order__title" data-i18n="of.title">Заявка на консультацию</b>
+        <p class="order__sub" data-i18n="of.sub">Оставьте номер телефона — мы свяжемся с вами в ближайшее время. Консультация бесплатная.</p>
         <label for="ofName" data-i18n="of.name">Ваше имя</label>
         <input id="ofName" name="name" required autocomplete="name" data-i18n-ph="of.nameph" placeholder="Например, Анна" />
+        <label for="ofPhone" data-i18n="of.phone">Номер телефона *</label>
+        <input id="ofPhone" name="phone" type="tel" inputmode="tel" required autocomplete="tel" placeholder="+373 60 000 000" />
         <span class="order__label" data-i18n="of.type">Что нужно сделать?</span>
         <div class="order__chips" id="ofType">
           <button type="button" class="chip active" data-i18n="of.t1">Сайт</button>
@@ -257,10 +260,18 @@
           <button type="button" class="chip" data-i18n="of.t3">Дизайн</button>
           <button type="button" class="chip" data-i18n="of.t4">Другое</button>
         </div>
-        <label for="ofMsg" data-i18n="of.msg">Коротко о задаче</label>
+        <label for="ofMsg" data-i18n="of.msg">Коротко о задаче (необязательно)</label>
         <textarea id="ofMsg" name="msg" rows="3" data-i18n-ph="of.msgph" placeholder="Например: сайт для кофейни с меню и картой"></textarea>
-        <button type="submit" class="btn btn--gold"><span data-i18n="of.send">Отправить в WhatsApp</span></button>
-        <a class="order__alt" href="https://t.me/Grtiks" target="_blank" rel="noopener" data-i18n="of.tg">или написать в Telegram →</a>
+        <input type="text" name="_honey" class="order__honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <p class="order__error" id="ofError" hidden></p>
+        <button type="submit" class="btn btn--gold" id="ofSubmit"><span data-i18n="of.send">Отправить заявку на консультацию</span></button>
+        <p class="order__consent"><span data-i18n="of.consent">Нажимая кнопку, вы соглашаетесь с</span> <button type="button" class="link-btn" data-open-privacy data-i18n="of.consentLink">политикой конфиденциальности</button>.</p>
+        </div>
+        <div class="order__done" id="ofDone" hidden>
+          <span class="order__check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+          <b data-i18n="of.doneT">Заявка отправлена!</b>
+          <p data-i18n="of.doneP">Спасибо! Мы свяжемся с вами в ближайшее время по указанному номеру.</p>
+        </div>
       </form>
       <div class="contact__side">
       <div class="free reveal-up">
@@ -305,7 +316,32 @@
     </button>
   </div>
 
+  <!-- Privacy policy -->
+  <dialog class="privacy" id="privacy" aria-labelledby="ppTitle">
+    <div class="privacy__inner">
+      <button type="button" class="privacy__close" id="ppClose" aria-label="Закрыть">×</button>
+      <h2 id="ppTitle" data-i18n="pp.title">Политика конфиденциальности</h2>
+      <div class="privacy__body" data-i18n="pp.body">
+        <p>Мы уважаем вашу конфиденциальность. Здесь простыми словами описано, какие данные мы получаем и как с ними обращаемся.</p>
+        <h3>Какие данные мы получаем</h3>
+        <p>Только то, что вы сами указали в заявке: имя, номер телефона, выбранную услугу и описание задачи. Если вы пишете нам в мессенджер или на почту, мы видим то, что вы отправили.</p>
+        <h3>Зачем они нужны</h3>
+        <p>Только чтобы связаться с вами по вашей заявке и обсудить проект. Мы не делаем рассылок и не звоним с рекламой.</p>
+        <h3>Кому мы их передаём</h3>
+        <p>Никому. Мы не продаём, не сливаем и не передаём ваши данные третьим лицам. Заявка с сайта доставляется нам на почту через сервис отправки форм — только для доставки сообщения.</p>
+        <h3>Хранение и удаление</h3>
+        <p>Мы храним данные столько, сколько нужно для работы над вашим запросом. Напишите нам в любой момент — и мы удалим всё, что вы нам присылали.</p>
+        <h3>Cookies и аналитика</h3>
+        <p>Сайт не использует рекламные cookies и системы слежки. В браузере сохраняется только выбранный вами язык сайта.</p>
+        <h3>Связь с нами</h3>
+        <p>По любым вопросам о данных: xalilov2002.r@gmail.com или Telegram @Grtiks.</p>
+      </div>
+      <button type="button" class="btn btn--gold privacy__ok" id="ppOk"><span data-i18n="pp.ok">Понятно</span></button>
+    </div>
+  </dialog>
+
   <footer class="footer">
+    <button type="button" class="link-btn footer__privacy" data-open-privacy data-i18n="pp.link">Политика конфиденциальности</button>
     <span data-i18n="ft.rights">© 2026 BROK Studio. Все права защищены.</span>
     <a href="#top" class="magnetic" data-i18n="ft.top">Наверх ↑</a>
   </footer>

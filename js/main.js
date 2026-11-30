@@ -190,17 +190,59 @@ const chips = document.querySelectorAll("#ofType .chip");
 chips.forEach((c) => c.addEventListener("click", () => {
   chips.forEach((x) => x.classList.remove("active")); c.classList.add("active");
 }));
-document.getElementById("orderForm").addEventListener("submit", (e) => {
+const RU_MSG = {
+  "of.errName": "Введите имя.", "of.errPhone": "Введите корректный номер телефона.",
+  "of.errSend": "Не удалось отправить заявку. Попробуйте ещё раз или напишите нам в Telegram или WhatsApp.", "of.sending": "Отправляем…",
+};
+const tr = (k) => (DICT[document.documentElement.lang] || RU_MSG)[k] || RU_MSG[k];
+const FORM_ENDPOINT = "https://formsubmit.co/ajax/xalilov2002.r@gmail.com";
+const orderForm = document.getElementById("orderForm");
+const ofError = document.getElementById("ofError");
+const ofSubmit = document.getElementById("ofSubmit");
+const showErr = (msg, el) => { ofError.textContent = msg; ofError.hidden = false; if (el) { el.classList.add("invalid"); el.focus(); } };
+orderForm.querySelectorAll("input").forEach((i) => i.addEventListener("input", () => { i.classList.remove("invalid"); ofError.hidden = true; }));
+orderForm.addEventListener("submit", async (e) => {
   e.preventDefault();
-  const d = DICT[document.documentElement.lang];
-  const name = document.getElementById("ofName").value.trim();
+  if (orderForm.elements._honey.value) return;
+  const nameEl = document.getElementById("ofName"), phoneEl = document.getElementById("ofPhone");
+  const name = nameEl.value.trim(), phone = phoneEl.value.trim();
   const msg = document.getElementById("ofMsg").value.trim();
   const type = document.querySelector("#ofType .chip.active").textContent.trim();
-  let text = d ? d["of.wa"].replace("{name}", name).replace("{type}", type)
-               : `Здравствуйте! Меня зовут ${name}. Интересует: ${type}.`;
-  if (msg) text += "\n" + (d ? d["of.wa2"].replace("{msg}", msg) : `Подробнее: ${msg}`);
-  location.href = "https://wa.me/37360299020?text=" + encodeURIComponent(text);
+  if (!name) return showErr(tr("of.errName"), nameEl);
+  if (phone.replace(/\D/g, "").length < 6) return showErr(tr("of.errPhone"), phoneEl);
+  ofError.hidden = true;
+  const label = ofSubmit.innerHTML;
+  ofSubmit.disabled = true; ofSubmit.innerHTML = `<span>${tr("of.sending")}</span>`;
+  try {
+    const res = await fetch(FORM_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        _subject: `Новая заявка с сайта BROK Studio — ${name}`, _template: "table", _captcha: "false",
+        "Имя": name, "Телефон": phone, "Услуга": type, "Задача": msg || "—", "Язык сайта": document.documentElement.lang.toUpperCase(),
+      }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || String(data.success) === "false") throw new Error(data.message || res.status);
+    orderForm.querySelector(".order__fields").hidden = true;
+    document.getElementById("ofDone").hidden = false;
+  } catch (err) {
+    showErr(tr("of.errSend"));
+    ofSubmit.disabled = false; ofSubmit.innerHTML = label;
+  }
 });
+
+/* ---------------- Privacy policy dialog ---------------- */
+const privacy = document.getElementById("privacy");
+const closePrivacy = () => { privacy.close(); document.body.style.overflow = ""; };
+document.querySelectorAll("[data-open-privacy]").forEach((b) => b.addEventListener("click", () => {
+  if (typeof privacy.showModal === "function") privacy.showModal(); else privacy.setAttribute("open", "");
+  document.body.style.overflow = "hidden";
+}));
+document.getElementById("ppClose").addEventListener("click", closePrivacy);
+document.getElementById("ppOk").addEventListener("click", closePrivacy);
+privacy.addEventListener("click", (e) => { if (e.target === privacy) closePrivacy(); });
+privacy.addEventListener("close", () => (document.body.style.overflow = ""));
 
 /* ---------------- Floating contact button ---------------- */
 const fab = document.getElementById("fab");
