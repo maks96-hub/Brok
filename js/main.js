@@ -145,8 +145,8 @@ const phEls = document.querySelectorAll("[data-i18n-ph]");
 phEls.forEach((el) => (el._ru = el.placeholder));
 const META = {
   ru: { title: document.title, desc: document.querySelector('meta[name="description"]').content },
-  ro: { title: "BROK Studio — site-uri, aplicații, boți, design", desc: "Portofoliu: site-uri, aplicații, boți și design de nivel premium." },
-  en: { title: "BROK Studio — websites, apps, bots, design", desc: "Portfolio: premium websites, apps, bots and design. Working worldwide." },
+  ro: { title: "BROK Studio — creare site-uri, aplicații și boți Telegram", desc: "BROK Studio: creăm site-uri premium, aplicații mobile, boți Telegram și design. Lucrăm online în toată lumea. Consultație gratuită." },
+  en: { title: "BROK Studio — websites, mobile apps and Telegram bots", desc: "BROK Studio builds premium websites, mobile apps, Telegram bots and design. Working online worldwide. Free consultation." },
 };
 function setLang(lang) {
   if (!LANGS.includes(lang)) lang = "ru";
