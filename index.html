@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BROK Studio — сайты, приложения, боты, дизайн</title>
+  <meta name="description" content="Портфолио: сайты, приложения, боты и дизайн премиального уровня." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Preloader -->
+  <div class="preloader" id="preloader">
+    <div class="preloader__logo">BROK<small>Studio</small></div>
+    <div class="preloader__bar"><span id="preloaderBar"></span></div>
+    <div class="preloader__count" id="preloaderCount">0</div>
+  </div>
+
+  <!-- Custom cursor -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+
+  <!-- Grain overlay -->
+  <div class="grain"></div>
+
+  <!-- Header -->
+  <header class="header" id="header">
+    <a href="#top" class="logo magnetic">BROK<span>Studio</span></a>
+    <nav class="nav" id="nav">
+      <a href="#about" class="nav__link" data-i18n="nav.about">О нас</a>
+      <a href="#services" class="nav__link" data-i18n="nav.services">Услуги</a>
+      <a href="#works" class="nav__link" data-i18n="nav.works">Работы</a>
+      <a href="#process" class="nav__link" data-i18n="nav.process">Процесс</a>
+      <a href="#faq" class="nav__link" data-i18n="nav.faq">Вопросы</a>
+      <a href="#contact" class="nav__link" data-i18n="nav.contact">Контакты</a>
+      <div class="nav__deco" aria-hidden="true"><span class="nav__ring"></span><span class="nav__ring nav__ring--2"></span><span class="nav__word">Studio</span></div>
+      <div class="nav__foot">
+        <span class="nav__free" data-i18n="free.b">Консультация — бесплатно</span>
+        <div class="nav__contacts">
+          <a href="https://t.me/Grtiks" target="_blank" rel="noopener">Telegram</a>
+          <a href="https://wa.me/37360299020" target="_blank" rel="noopener">WhatsApp</a>
+          <a href="tel:+37360384536">060 384 536</a>
+        </div>
+      </div>
+    </nav>
+    <div class="header__right">
+      <div class="lang" id="lang" role="group" aria-label="Язык / Limba">
+        <span class="lang__pill"></span>
+        <button type="button" data-lang="ru" class="active">RU</button>
+        <button type="button" data-lang="ro">RO</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+      <a href="#contact" class="btn btn--ghost magnetic header__cta"><span data-i18n="cta">Обсудить проект</span></a>
+      <button class="burger" id="burger" aria-label="Меню"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <canvas id="hero3d" class="hero__canvas"></canvas>
+      <div class="hero__glow"></div>
+      <div class="hero__content">
+        <p class="eyebrow reveal-up"><span class="dot"></span> <span data-i18n="eyebrow">Открыты для новых проектов — 2026</span></p>
+        <h1 class="hero__title">
+          <span class="line"><span class="word" data-i18n="h.1">Создаём</span></span>
+          <span class="line"><span class="word italic gold" data-i18n="h.2">цифровую</span></span>
+          <span class="line"><span class="word" data-i18n="h.3">роскошь</span></span>
+        </h1>
+        <p class="hero__sub reveal-up" data-i18n="hero.sub">Сайты, приложения, Telegram-боты и дизайн премиального уровня — для брендов, которые не согласны на «обычно».</p>
+        <div class="hero__actions reveal-up">
+          <a href="#works" class="btn btn--gold magnetic"><span data-i18n="btn.works">Смотреть работы</span></a>
+          <a href="#contact" class="btn btn--ghost magnetic"><span data-i18n="btn.contact">Связаться</span></a>
+        </div>
+      </div>
+      <div class="hero__meta">
+        <div><span class="muted" data-i18n="meta.spec">Специализация</span><b>Web · Apps · Bots · Design</b></div>
+        <div><span class="muted" data-i18n="meta.loc">Локация</span><b data-i18n="meta.world">Работаем по всему миру</b></div>
+      </div>
+      <div class="scroll-hint"><span>Scroll</span><i></i></div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee-wrap"><div class="marquee">
+      <div class="marquee__track">
+        <span data-i18n="mq.web">Веб-сайты</span><em>✦</em><span data-i18n="mq.bots">Telegram-боты</span><em>✦</em><span data-i18n="mq.app">Приложения</span><em>✦</em><span data-i18n="mq.uiux">UI/UX дизайн</span><em>✦</em><span data-i18n="mq.brand">Брендинг</span><em>✦</em><span>3D & Motion</span><em>✦</em><span data-i18n="mq.land">Лендинги</span><em>✦</em>
+        <span data-i18n="mq.web">Веб-сайты</span><em>✦</em><span data-i18n="mq.bots">Telegram-боты</span><em>✦</em><span data-i18n="mq.app">Приложения</span><em>✦</em><span data-i18n="mq.uiux">UI/UX дизайн</span><em>✦</em><span data-i18n="mq.brand">Брендинг</span><em>✦</em><span>3D & Motion</span><em>✦</em><span data-i18n="mq.land">Лендинги</span><em>✦</em>
+      </div>
+    </div></div>
+
+    <!-- ABOUT -->
+    <section class="section about" id="about">
+      <div class="section__label reveal-up" data-i18n="about.label">( 01 ) — О нас</div>
+      <h2 class="about__text split-words" data-i18n="about.text">
+        Мы превращаем идеи в <i class="gold">digital-продукты</i>, которые выглядят дорого, работают безупречно и <i class="gold">продают</i>. Каждый проект — это внимание к деталям, чистый код и дизайн без компромиссов.
+      </h2>
+      <div class="stats">
+        <div class="stat reveal-up"><b class="counter" data-to="100">0</b><span>%</span><p data-i18n="st.1">Адаптив под телефоны и планшеты</p></div>
+        <div class="stat reveal-up"><b class="stat__inf">∞</b><span></span><p data-i18n="st.2">Сайты на любом языке — русский, румынский, английский и другие</p></div>
+        <div class="stat reveal-up"><b>$0</b><span></span><p data-i18n="st.3">Стоимость консультации</p></div>
+        <div class="stat reveal-up"><b>1:1</b><span></span><p data-i18n="st.4">Работа напрямую, без посредников</p></div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="section services" id="services">
+      <div class="section__head">
+        <div class="section__label reveal-up" data-i18n="srv.label">( 02 ) — Услуги</div>
+        <h2 class="section__title reveal-up" data-i18n="srv.title">Что мы <i class="gold">делаем</i></h2>
+      </div>
+      <div class="services__list">
+        <article class="service tilt reveal-up">
+          <div class="service__top"><div class="service__icon">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="9" width="38" height="30" rx="3"/><path d="M5 17h38M11 13h.01M15 13h.01M19 13h.01M14 26l-4 4 4 4M34 26l4 4-4 4M27 23l-6 14"/></svg>
+          </div>
+          <h3 data-i18n="mq.web">Веб-сайты</h3></div>
+          <p data-i18n="srv.1">Лендинги, корпоративные сайты и интернет-магазины с анимациями, 3D и идеальной адаптивностью.</p>
+          <ul><li>Landing page</li><li data-i18n="srv.corp">Корпоративные</li><li>E-commerce</li></ul>
+        </article>
+        <article class="service tilt reveal-up">
+          <div class="service__top"><div class="service__icon">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="10" y="14" width="28" height="24" rx="6"/><path d="M24 14V8M24 8h.01M18 24h.01M30 24h.01M19 31h10M6 24v6M42 24v6"/><circle cx="24" cy="7" r="2"/></svg>
+          </div>
+          <h3 data-i18n="mq.bots">Telegram-боты</h3></div>
+          <p data-i18n="srv.2">Умные боты для продаж, записи, поддержки и автоматизации бизнеса — с оплатой и админ-панелью.</p>
+          <ul><li data-i18n="srv.sales">Продажи</li><li data-i18n="srv.auto">Автоматизация</li><li>Mini Apps</li></ul>
+        </article>
+        <article class="service tilt reveal-up">
+          <div class="service__top"><div class="service__icon">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M24 6l5 13h13l-10.5 8 4 13L24 32l-11.5 8 4-13L6 19h13z"/></svg>
+          </div>
+          <h3 data-i18n="design">Дизайн</h3></div>
+          <p data-i18n="srv.3">UI/UX, айдентика, логотипы и визуал для соцсетей — стиль, который запоминается с первого взгляда.</p>
+          <ul><li>UI/UX</li><li data-i18n="mq.brand">Брендинг</li><li data-i18n="srv.social">Соцсети</li></ul>
+        </article>
+        <article class="service tilt reveal-up">
+          <div class="service__top"><div class="service__icon">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="13" y="4" width="22" height="40" rx="5"/><path d="M21 9h6M22 39h4"/><rect x="18" y="15" width="5" height="5" rx="1.2"/><rect x="25" y="15" width="5" height="5" rx="1.2"/><rect x="18" y="22" width="5" height="5" rx="1.2"/><rect x="25" y="22" width="5" height="5" rx="1.2"/></svg>
+          </div>
+          <h3 data-i18n="srv.app">Приложения</h3></div>
+          <p data-i18n="srv.4">Мобильные и веб-приложения для iOS и Android: от идеи и дизайна до публикации.</p>
+          <ul><li>iOS</li><li>Android</li><li>Web App</li></ul>
+        </article>
+      </div>
+      <div class="adv">
+        <div class="adv__item reveal-up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"/></svg><div><b data-i18n="adv.1">Уникальный дизайн</b><p data-i18n="adv.1p">Без шаблонов — под ваш бренд</p></div></div>
+        <div class="adv__item reveal-up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg><div><b data-i18n="adv.2">Идеально на телефоне</b><p data-i18n="adv.2p">Большинство клиентов заходят с мобильного</p></div></div>
+        <div class="adv__item reveal-up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><div><b data-i18n="adv.3">Быстрая загрузка</b><p data-i18n="adv.3p">Оптимизация и база для SEO</p></div></div>
+        <div class="adv__item reveal-up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><div><b data-i18n="adv.4">Под ключ</b><p data-i18n="adv.4p">Поможем с доменом, хостингом и запуском</p></div></div>
+      </div>
+    </section>
+
+    <!-- WORKS -->
+    <section class="section works" id="works">
+      <div class="section__head">
+        <div class="section__label reveal-up" data-i18n="works.label">( 03 ) — Избранные работы</div>
+        <h2 class="section__title reveal-up" data-i18n="works.title">Портфолио</h2>
+        <p class="works__note reveal-up" data-i18n="works.note">Нажмите на проект, чтобы открыть живой сайт</p>
+      </div>
+
+      <a href="https://storu-maison.vercel.app/" target="_blank" rel="noopener" class="feature reveal-up">
+        <div class="feature__media">
+          <img src="assets/works/storu-maison.jpg" alt="Сайт STORU Maison — мебель ручной работы" loading="lazy" />
+          <div class="feature__shine"></div>
+        </div>
+        <div class="feature__body">
+          <div>
+            <span class="feature__tag" data-i18n="storu.tag">Сайт · Интернет-магазин · 3D</span>
+            <h3>STORU Maison</h3>
+            <p data-i18n="storu.p">Сайт премиального бренда итальянской мебели: 3D-студия, коллекции, магазин и запись на приватную встречу.</p>
+          </div>
+          <span class="feature__cta" data-i18n="open">Открыть сайт <i>↗</i></span>
+        </div>
+      </a>
+
+      <div class="works__grid">
+        <a href="https://grandcoffee-psi.vercel.app/" target="_blank" rel="noopener" class="work reveal-up">
+          <div class="work__media"><img src="assets/works/grandcoffee-psi.jpg" alt="Сайт Grand Coffee Place" loading="lazy" /></div>
+          <div class="work__info"><span data-i18n="gc.tag">Сайт · Кофейня</span><h3>Grand Coffee Place</h3><p data-i18n="gc.p">Сеть кофеен с drive-thru 24/7 в Кишинёве, сайт на двух языках</p></div>
+          <div class="work__arrow">↗</div>
+        </a>
+        <a href="https://shalfey-tau.vercel.app/" target="_blank" rel="noopener" class="work reveal-up">
+          <div class="work__media"><img src="assets/works/shalfey-tau.jpg" alt="Сайт ателье красоты Шалфей" loading="lazy" /></div>
+          <div class="work__info"><span data-i18n="sh.tag">Сайт · Салон красоты</span><h3>Шалфей</h3><p data-i18n="sh.p">Ателье красоты на Патриарших: услуги, цены, мастера, онлайн-запись</p></div>
+          <div class="work__arrow">↗</div>
+        </a>
+      </div>
+    </section>
+
+    <!-- WORLDWIDE -->
+    <section class="section world" id="world">
+      <div class="world__text">
+        <div class="section__label reveal-up" data-i18n="wd.label">Без границ</div>
+        <h2 class="section__title reveal-up" data-i18n="wd.title">Работаем по всему <i class="gold">миру</i></h2>
+        <p class="world__p reveal-up" data-i18n="wd.text">Делаем сайты, приложения, ботов и дизайн для клиентов в любой точке планеты. Всё онлайн — расстояние и часовой пояс не помеха.</p>
+        <ul class="world__chips reveal-up">
+          <li data-i18n="wd.c1">Любая страна</li>
+          <li data-i18n="wd.c2">Любой язык</li>
+          <li data-i18n="wd.c3">Любой часовой пояс</li>
+          <li data-i18n="wd.c4">Онлайн от брифа до запуска</li>
+        </ul>
+      </div>
+      <div class="world__globe reveal-up"><canvas id="globe3d"></canvas></div>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="section process" id="process">
+      <div class="section__head">
+        <div class="section__label reveal-up" data-i18n="pr.label">( 04 ) — Процесс</div>
+        <h2 class="section__title reveal-up" data-i18n="pr.title">Как мы <i class="gold">работаем</i></h2>
+      </div>
+      <div class="process__list">
+        <div class="step reveal-up"><span class="step__n">01</span><h3 data-i18n="pr.1">Бриф</h3><p data-i18n="pr.1p">Разбираемся в задаче, целях и аудитории. Собираем референсы.</p></div>
+        <div class="step reveal-up"><span class="step__n">02</span><h3 data-i18n="design">Дизайн</h3><p data-i18n="pr.2p">Создаём концепцию и макеты. Согласовываем каждый экран.</p></div>
+        <div class="step reveal-up"><span class="step__n">03</span><h3 data-i18n="pr.3">Разработка</h3><p data-i18n="pr.3p">Пишем чистый код, добавляем анимации и интеграции.</p></div>
+        <div class="step reveal-up"><span class="step__n">04</span><h3 data-i18n="pr.4">Запуск</h3><p data-i18n="pr.4p">Тестируем, публикуем и остаёмся на связи после релиза.</p></div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section faq" id="faq">
+      <div class="faq__head">
+        <div class="section__label reveal-up" data-i18n="faq.label">( 05 ) — Вопросы</div>
+        <h2 class="section__title reveal-up" data-i18n="faq.title">Частые <i class="gold">вопросы</i></h2>
+      </div>
+      <div class="faq__list">
+        <details class="qa reveal-up"><summary><span data-i18n="faq.1">Сколько стоит сайт?</span><i></i></summary><p data-i18n="faq.1a">Зависит от задачи: лендинг, магазин или бот — это разный объём. Точную цену называем после бесплатной консультации и фиксируем её до старта.</p></details>
+        <details class="qa reveal-up"><summary><span data-i18n="faq.2">Сколько времени занимает работа?</span><i></i></summary><p data-i18n="faq.2a">Сроки зависят от объёма. Мы называем их заранее, и вы видите прогресс на каждом этапе.</p></details>
+        <details class="qa reveal-up"><summary><span data-i18n="faq.3">Можно вносить правки?</span><i></i></summary><p data-i18n="faq.3a">Да. Дизайн согласовываем по экранам, поэтому правки вносятся до разработки — без лишних затрат.</p></details>
+        <details class="qa reveal-up"><summary><span data-i18n="faq.4">Поможете с доменом и хостингом?</span><i></i></summary><p data-i18n="faq.4a">Да, поможем выбрать и подключить домен, опубликуем сайт и всё настроим.</p></details>
+        <details class="qa reveal-up"><summary><span data-i18n="faq.5">Вы работаете онлайн?</span><i></i></summary><p data-i18n="faq.5a">Да, мы работаем онлайн: общаемся в Telegram, WhatsApp или Viber. При желании можем встретиться и лично.</p></details>
+        <details class="qa reveal-up"><summary><span data-i18n="faq.6">Работаете с клиентами из других стран?</span><i></i></summary><p data-i18n="faq.6a">Да, мы работаем по всему миру. Делаем сайты, приложения и ботов для клиентов из любой страны и на любом языке.</p></details>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section contact" id="contact">
+      <canvas id="contact3d" class="contact__canvas"></canvas>
+      <div class="section__label reveal-up" data-i18n="ct.label">( 06 ) — Контакты</div>
+      <h2 class="contact__title">
+        <span class="line"><span class="word" data-i18n="ct.1">Обсудим</span></span>
+        <span class="line"><span class="word italic gold" data-i18n="ct.2">ваш проект</span></span>
+      </h2>
+      <div class="contact__grid">
+      <form class="order reveal-up" id="orderForm" novalidate>
+        <div class="order__fields">
+        <b class="order__title" data-i18n="of.title">Заявка на консультацию</b>
+        <p class="order__sub" data-i18n="of.sub">Оставьте номер телефона — мы свяжемся с вами в ближайшее время. Консультация бесплатная.</p>
+        <label for="ofName" data-i18n="of.name">Ваше имя</label>
+        <input id="ofName" name="name" required autocomplete="name" data-i18n-ph="of.nameph" placeholder="Например, Анна" />
+        <label for="ofPhone" data-i18n="of.phone">Номер телефона *</label>
+        <input id="ofPhone" name="phone" type="tel" inputmode="tel" required autocomplete="tel" placeholder="+000 000 000 000" />
+        <span class="order__label" data-i18n="of.type">Что нужно сделать?</span>
+        <div class="order__chips" id="ofType">
+          <button type="button" class="chip active" data-i18n="of.t1">Сайт</button>
+          <button type="button" class="chip" data-i18n="of.app">Приложение</button>
+          <button type="button" class="chip" data-i18n="of.t2">Telegram-бот</button>
+          <button type="button" class="chip" data-i18n="of.t3">Дизайн</button>
+          <button type="button" class="chip" data-i18n="of.t4">Другое</button>
+        </div>
+        <label for="ofMsg" data-i18n="of.msg">Коротко о задаче (необязательно)</label>
+        <textarea id="ofMsg" name="msg" rows="3" data-i18n-ph="of.msgph" placeholder="Например: сайт для кофейни с меню и картой"></textarea>
+        <input type="text" name="_honey" class="order__honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <p class="order__error" id="ofError" hidden></p>
+        <button type="submit" class="btn btn--gold" id="ofSubmit"><span data-i18n="of.send">Отправить заявку на консультацию</span></button>
+        <p class="order__consent"><span data-i18n="of.consent">Нажимая кнопку, вы соглашаетесь с</span> <button type="button" class="link-btn" data-open-privacy data-i18n="of.consentLink">политикой конфиденциальности</button>.</p>
+        </div>
+        <div class="order__done" id="ofDone" hidden>
+          <span class="order__check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+          <b data-i18n="of.doneT">Заявка отправлена!</b>
+          <p data-i18n="of.doneP">Спасибо! Мы свяжемся с вами в ближайшее время по указанному номеру.</p>
+        </div>
+      </form>
+      <div class="contact__side">
+      <div class="free reveal-up">
+        <span class="free__icon">✦</span>
+        <div><b data-i18n="free.b">Консультация — бесплатно</b><p data-i18n="free.p">Обсудим задачу, сроки и стоимость. Ни к чему не обязывает.</p></div>
+      </div>
+      <p class="contacts__hint reveal-up"><span class="contacts__tap"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11m0-1.5a1.5 1.5 0 0 1 3 0V11m0-.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-4.6-2.2L4 16.5a1.6 1.6 0 0 1 2.4-2.1L9 17"/></svg></span><span data-i18n="ct.hint">Просто нажмите на нужный мессенджер — чат с нами откроется сразу. Номер вводить не нужно.</span></p>
+      <div class="contacts reveal-up">
+        <a href="https://t.me/Grtiks" target="_blank" rel="noopener" class="contact-card magnetic">
+          <span class="contact-card__label">Telegram</span><b>@Grtiks</b><span class="contact-card__go"><span data-i18n="ct.go.chat">Открыть чат</span> <i>→</i></span>
+        </a>
+        <a href="tel:+37360384536" class="contact-card magnetic">
+          <span class="contact-card__label" data-i18n="ct.phone">Телефон</span><b>060 384 536</b><span class="contact-card__go"><span data-i18n="ct.go.call">Позвонить</span> <i>→</i></span>
+        </a>
+        <a href="https://wa.me/37360299020" target="_blank" rel="noopener" class="contact-card magnetic">
+          <span class="contact-card__label">WhatsApp</span><b>060 299 020</b><span class="contact-card__go"><span data-i18n="ct.go.chat">Открыть чат</span> <i>→</i></span>
+        </a>
+        <a href="viber://chat?number=%2B37360299020" class="contact-card magnetic">
+          <span class="contact-card__label">Viber</span><b>060 299 020</b><span class="contact-card__go"><span data-i18n="ct.go.chat">Открыть чат</span> <i>→</i></span>
+        </a>
+        <a href="mailto:xalilov2002.r@gmail.com" class="contact-card magnetic">
+          <span class="contact-card__label" data-i18n="ct.mail">Почта</span><b>xalilov2002.r@gmail.com</b><span class="contact-card__go"><span data-i18n="ct.go.mail">Написать письмо</span> <i>→</i></span>
+        </a>
+      </div>
+      </div>
+      </div>
+    </section>
+  </main>
+
+
+  <!-- Floating contact -->
+  <div class="fab" id="fab">
+    <div class="fab__menu">
+      <a href="https://t.me/Grtiks" target="_blank" rel="noopener">Telegram</a>
+      <a href="https://wa.me/37360299020" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="viber://chat?number=%2B37360299020">Viber</a>
+      <a href="tel:+37360384536">060 384 536</a>
+    </div>
+    <button type="button" class="fab__btn" id="fabBtn" aria-label="Связаться">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg>
+      <span data-i18n="fab">Написать</span>
+    </button>
+  </div>
+
+  <!-- Privacy policy -->
+  <dialog class="privacy" id="privacy" aria-labelledby="ppTitle">
+    <div class="privacy__inner">
+      <button type="button" class="privacy__close" id="ppClose" aria-label="Закрыть">×</button>
+      <h2 id="ppTitle" data-i18n="pp.title">Политика конфиденциальности</h2>
+      <div class="privacy__body" data-i18n="pp.body">
+        <p>Мы уважаем вашу конфиденциальность. Здесь простыми словами описано, какие данные мы получаем и как с ними обращаемся.</p>
+        <h3>Какие данные мы получаем</h3>
+        <p>Только то, что вы сами указали в заявке: имя, номер телефона, выбранную услугу и описание задачи. Если вы пишете нам в мессенджер или на почту, мы видим то, что вы отправили.</p>
+        <h3>Зачем они нужны</h3>
+        <p>Только чтобы связаться с вами по вашей заявке и обсудить проект. Мы не делаем рассылок и не звоним с рекламой.</p>
+        <h3>Кому мы их передаём</h3>
+        <p>Никому. Мы не продаём, не сливаем и не передаём ваши данные третьим лицам. Заявка с сайта доставляется нам на почту через сервис отправки форм — только для доставки сообщения.</p>
+        <h3>Хранение и удаление</h3>
+        <p>Мы храним данные столько, сколько нужно для работы над вашим запросом. Напишите нам в любой момент — и мы удалим всё, что вы нам присылали.</p>
+        <h3>Cookies и аналитика</h3>
+        <p>Сайт не использует рекламные cookies и системы слежки. В браузере сохраняется только выбранный вами язык сайта.</p>
+        <h3>Связь с нами</h3>
+        <p>По любым вопросам о данных: xalilov2002.r@gmail.com или Telegram @Grtiks.</p>
+      </div>
+      <button type="button" class="btn btn--gold privacy__ok" id="ppOk"><span data-i18n="pp.ok">Понятно</span></button>
+    </div>
+  </dialog>
+
+  <footer class="footer">
+    <button type="button" class="link-btn footer__privacy" data-open-privacy data-i18n="pp.link">Политика конфиденциальности</button>
+    <span data-i18n="ft.rights">© 2026 BROK Studio. Все права защищены.</span>
+    <a href="#top" class="magnetic" data-i18n="ft.top">Наверх ↑</a>
+  </footer>
+
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
+  </script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
