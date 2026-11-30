@@ -353,7 +353,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .header__cta { display: none; }
   .burger { display: block; z-index: 2; }
   .nav {
-    position: fixed; inset: 0; flex-direction: column; align-items: center; justify-content: center; gap: 28px;
+    position: fixed; inset: 0; flex-direction: column; align-items: center; justify-content: flex-start; gap: 22px;
+    padding: 96px 16px max(24px, env(safe-area-inset-bottom)); overflow-y: auto;
     background: #050507;
     clip-path: circle(0 at calc(100% - 40px) 40px); transition: clip-path .8s var(--ease);
   }
@@ -374,7 +375,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .nav__ring--2 { width: 90vw; margin: -45vw 0 0 -45vw; border-style: dashed; border-color: rgba(212,175,106,.1); animation-duration: 28s; animation-direction: reverse; }
   .nav__ring--2::after { left: auto; right: -4px; width: 7px; height: 7px; }
   .nav__word { position: absolute; left: 50%; bottom: 22%; transform: translateX(-50%); font-family: var(--serif); font-style: italic; font-size: 38vw; line-height: 1; white-space: nowrap; color: transparent; -webkit-text-stroke: 1px rgba(212,175,106,.12); }
-  .nav__foot { display: flex; flex-direction: column; align-items: center; gap: 14px; position: absolute; left: 16px; right: 16px; bottom: max(32px, env(safe-area-inset-bottom)); z-index: 1; opacity: 0; transform: translateY(20px); transition: opacity .6s var(--ease) .45s, transform .8s var(--ease) .45s; }
+  .nav__link:first-child { margin-top: auto; }
+  .nav__foot { display: flex; flex-direction: column; align-items: center; gap: 14px; position: relative; margin-top: auto; padding-top: 28px; width: 100%; z-index: 1; opacity: 0; transform: translateY(20px); transition: opacity .6s var(--ease) .45s, transform .8s var(--ease) .45s; }
   .nav.open .nav__foot { opacity: 1; transform: none; }
   .nav__free { font-size: 13px; font-weight: 600; padding: 8px 16px; border-radius: 100px; color: #0b0904; background: linear-gradient(135deg, var(--gold-2), var(--gold) 50%, var(--gold-3)); }
   .nav__contacts { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
@@ -420,11 +422,13 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 :root { --ivory: #f4efe6; --ivory-2: #ffffff; --ink: #17140f; --ink-2: #5d5547; --sapphire: #6f8fd8; --emerald: #3fae8c; }
 
 /* Marquee as an ivory ribbon */
-.marquee { background: var(--ivory); border-color: transparent; color: var(--ink); box-shadow: 0 30px 80px -30px rgba(0,0,0,.8); }
+.marquee { background: linear-gradient(90deg, #2a251d, #cfc6b6 14%, var(--ivory) 30%, var(--ivory) 70%, #cfc6b6 86%, #2a251d); border-color: transparent; color: var(--ink); box-shadow: 0 30px 80px -30px rgba(0,0,0,.8);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
 .marquee__track em { color: #a47a2e; }
 
 /* Process as a light section */
-.process { background: var(--ivory); color: var(--ink); padding-bottom: clamp(72px, 9vw, 130px); margin-top: clamp(36px, 5vw, 64px); }
+.process { --fade: clamp(160px, 18vw, 260px); color: var(--ink); padding-top: calc(var(--fade) + 24px); padding-bottom: calc(var(--fade) + 24px);
+  background: linear-gradient(180deg, var(--bg) 0, #1d1a15 calc(var(--fade) * .25), #6b6150 calc(var(--fade) * .55), #cfc6b6 calc(var(--fade) * .85), var(--ivory) var(--fade), var(--ivory) calc(100% - var(--fade)), #cfc6b6 calc(100% - var(--fade) * .85), #6b6150 calc(100% - var(--fade) * .55), #1d1a15 calc(100% - var(--fade) * .25), var(--bg) 100%); }
 .process .section__label { color: #8c6a2c; }
 .process .gold { background-image: linear-gradient(110deg, #7a5a22, #b88a3c 45%, #8c6a2c 70%, #7a5a22); }
 .process .step { background: var(--ivory-2); border-color: rgba(23,20,15,.08); box-shadow: 0 18px 40px -28px rgba(60,45,20,.35); }
@@ -449,3 +453,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .adv__item:nth-child(2) svg { color: var(--sapphire); }
 .adv__item:nth-child(3) svg { color: var(--emerald); }
 .adv__item:nth-child(4) svg { color: #d98a7a; }
+@media (max-width: 860px) and (max-height: 720px) {
+  .nav { gap: 14px; padding-top: 84px; }
+  .nav__link { font-size: 32px; }
+  .nav__link::before { top: 6px; }
+}
