@@ -29,14 +29,21 @@
   <header class="header" id="header">
     <a href="#top" class="logo magnetic">BROK<span>.</span></a>
     <nav class="nav" id="nav">
-      <a href="#about" class="nav__link">Обо мне</a>
-      <a href="#services" class="nav__link">Услуги</a>
-      <a href="#works" class="nav__link">Работы</a>
-      <a href="#process" class="nav__link">Процесс</a>
-      <a href="#contact" class="nav__link">Контакты</a>
+      <a href="#about" class="nav__link" data-i18n="nav.about">Обо мне</a>
+      <a href="#services" class="nav__link" data-i18n="nav.services">Услуги</a>
+      <a href="#works" class="nav__link" data-i18n="nav.works">Работы</a>
+      <a href="#process" class="nav__link" data-i18n="nav.process">Процесс</a>
+      <a href="#contact" class="nav__link" data-i18n="nav.contact">Контакты</a>
     </nav>
-    <a href="#contact" class="btn btn--ghost magnetic header__cta"><span>Обсудить проект</span></a>
-    <button class="burger" id="burger" aria-label="Меню"><span></span><span></span></button>
+    <div class="header__right">
+      <div class="lang" id="lang" role="group" aria-label="Язык / Limba">
+        <span class="lang__pill"></span>
+        <button type="button" data-lang="ru" class="active">RU</button>
+        <button type="button" data-lang="ro">RO</button>
+      </div>
+      <a href="#contact" class="btn btn--ghost magnetic header__cta"><span data-i18n="cta">Обсудить проект</span></a>
+      <button class="burger" id="burger" aria-label="Меню"><span></span><span></span></button>
+    </div>
   </header>
 
   <main id="top">
@@ -45,21 +52,21 @@
       <canvas id="hero3d" class="hero__canvas"></canvas>
       <div class="hero__glow"></div>
       <div class="hero__content">
-        <p class="eyebrow reveal-up"><span class="dot"></span> Доступен для новых проектов — 2026</p>
+        <p class="eyebrow reveal-up"><span class="dot"></span> <span data-i18n="eyebrow">Доступен для новых проектов — 2026</span></p>
         <h1 class="hero__title">
-          <span class="line"><span class="word">Создаю</span></span>
-          <span class="line"><span class="word italic gold">цифровую</span></span>
-          <span class="line"><span class="word">роскошь</span></span>
+          <span class="line"><span class="word" data-i18n="h.1">Создаю</span></span>
+          <span class="line"><span class="word italic gold" data-i18n="h.2">цифровую</span></span>
+          <span class="line"><span class="word" data-i18n="h.3">роскошь</span></span>
         </h1>
-        <p class="hero__sub reveal-up">Сайты, Telegram-боты и дизайн премиального уровня — для брендов, которые не согласны на «обычно».</p>
+        <p class="hero__sub reveal-up" data-i18n="hero.sub">Сайты, Telegram-боты и дизайн премиального уровня — для брендов, которые не согласны на «обычно».</p>
         <div class="hero__actions reveal-up">
-          <a href="#works" class="btn btn--gold magnetic"><span>Смотреть работы</span></a>
-          <a href="#contact" class="btn btn--ghost magnetic"><span>Связаться</span></a>
+          <a href="#works" class="btn btn--gold magnetic"><span data-i18n="btn.works">Смотреть работы</span></a>
+          <a href="#contact" class="btn btn--ghost magnetic"><span data-i18n="btn.contact">Связаться</span></a>
         </div>
       </div>
       <div class="hero__meta">
-        <div><span class="muted">Специализация</span><b>Web · Bots · Design</b></div>
-        <div><span class="muted">Локация</span><b>Работаю по всему миру</b></div>
+        <div><span class="muted" data-i18n="meta.spec">Специализация</span><b>Web · Bots · Design</b></div>
+        <div><span class="muted" data-i18n="meta.loc">Локация</span><b data-i18n="meta.world">Работаю по всему миру</b></div>
       </div>
       <div class="scroll-hint"><span>Scroll</span><i></i></div>
     </section>
@@ -67,30 +74,30 @@
     <!-- MARQUEE -->
     <div class="marquee-wrap"><div class="marquee">
       <div class="marquee__track">
-        <span>Веб-сайты</span><em>✦</em><span>Telegram-боты</span><em>✦</em><span>UI/UX дизайн</span><em>✦</em><span>Брендинг</span><em>✦</em><span>3D & Motion</span><em>✦</em><span>Лендинги</span><em>✦</em>
-        <span>Веб-сайты</span><em>✦</em><span>Telegram-боты</span><em>✦</em><span>UI/UX дизайн</span><em>✦</em><span>Брендинг</span><em>✦</em><span>3D & Motion</span><em>✦</em><span>Лендинги</span><em>✦</em>
+        <span data-i18n="mq.web">Веб-сайты</span><em>✦</em><span data-i18n="mq.bots">Telegram-боты</span><em>✦</em><span data-i18n="mq.uiux">UI/UX дизайн</span><em>✦</em><span data-i18n="mq.brand">Брендинг</span><em>✦</em><span>3D & Motion</span><em>✦</em><span data-i18n="mq.land">Лендинги</span><em>✦</em>
+        <span data-i18n="mq.web">Веб-сайты</span><em>✦</em><span data-i18n="mq.bots">Telegram-боты</span><em>✦</em><span data-i18n="mq.uiux">UI/UX дизайн</span><em>✦</em><span data-i18n="mq.brand">Брендинг</span><em>✦</em><span>3D & Motion</span><em>✦</em><span data-i18n="mq.land">Лендинги</span><em>✦</em>
       </div>
     </div></div>
 
     <!-- ABOUT -->
     <section class="section about" id="about">
-      <div class="section__label reveal-up">( 01 ) — Обо мне</div>
-      <h2 class="about__text split-words">
+      <div class="section__label reveal-up" data-i18n="about.label">( 01 ) — Обо мне</div>
+      <h2 class="about__text split-words" data-i18n="about.text">
         Я превращаю идеи в <i class="gold">digital-продукты</i>, которые выглядят дорого, работают безупречно и <i class="gold">продают</i>. Каждый проект — это внимание к деталям, чистый код и дизайн без компромиссов.
       </h2>
       <div class="stats">
-        <div class="stat reveal-up"><b class="counter" data-to="50">0</b><span>+</span><p>Завершённых проектов</p></div>
-        <div class="stat reveal-up"><b class="counter" data-to="30">0</b><span>+</span><p>Довольных клиентов</p></div>
-        <div class="stat reveal-up"><b class="counter" data-to="3">0</b><span>+</span><p>Года опыта</p></div>
-        <div class="stat reveal-up"><b class="counter" data-to="100">0</b><span>%</span><p>Внимания к деталям</p></div>
+        <div class="stat reveal-up"><b class="counter" data-to="50">0</b><span>+</span><p data-i18n="stat.1">Завершённых проектов</p></div>
+        <div class="stat reveal-up"><b class="counter" data-to="30">0</b><span>+</span><p data-i18n="stat.2">Довольных клиентов</p></div>
+        <div class="stat reveal-up"><b class="counter" data-to="3">0</b><span>+</span><p data-i18n="stat.3">Года опыта</p></div>
+        <div class="stat reveal-up"><b class="counter" data-to="100">0</b><span>%</span><p data-i18n="stat.4">Внимания к деталям</p></div>
       </div>
     </section>
 
     <!-- SERVICES -->
     <section class="section services" id="services">
       <div class="section__head">
-        <div class="section__label reveal-up">( 02 ) — Услуги</div>
-        <h2 class="section__title reveal-up">Что я <i class="gold">делаю</i></h2>
+        <div class="section__label reveal-up" data-i18n="srv.label">( 02 ) — Услуги</div>
+        <h2 class="section__title reveal-up" data-i18n="srv.title">Что я <i class="gold">делаю</i></h2>
       </div>
       <div class="services__list">
         <article class="service tilt reveal-up">
@@ -98,27 +105,27 @@
           <div class="service__icon">
             <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="9" width="38" height="30" rx="3"/><path d="M5 17h38M11 13h.01M15 13h.01M19 13h.01M14 26l-4 4 4 4M34 26l4 4-4 4M27 23l-6 14"/></svg>
           </div>
-          <h3>Веб-сайты</h3>
-          <p>Лендинги, корпоративные сайты и интернет-магазины с анимациями, 3D и идеальной адаптивностью.</p>
-          <ul><li>Landing page</li><li>Корпоративные</li><li>E-commerce</li></ul>
+          <h3 data-i18n="mq.web">Веб-сайты</h3>
+          <p data-i18n="srv.1">Лендинги, корпоративные сайты и интернет-магазины с анимациями, 3D и идеальной адаптивностью.</p>
+          <ul><li>Landing page</li><li data-i18n="srv.corp">Корпоративные</li><li>E-commerce</li></ul>
         </article>
         <article class="service tilt reveal-up">
           <div class="service__num">02</div>
           <div class="service__icon">
             <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="10" y="14" width="28" height="24" rx="6"/><path d="M24 14V8M24 8h.01M18 24h.01M30 24h.01M19 31h10M6 24v6M42 24v6"/><circle cx="24" cy="7" r="2"/></svg>
           </div>
-          <h3>Telegram-боты</h3>
-          <p>Умные боты для продаж, записи, поддержки и автоматизации бизнеса — с оплатой и админ-панелью.</p>
-          <ul><li>Продажи</li><li>Автоматизация</li><li>Mini Apps</li></ul>
+          <h3 data-i18n="mq.bots">Telegram-боты</h3>
+          <p data-i18n="srv.2">Умные боты для продаж, записи, поддержки и автоматизации бизнеса — с оплатой и админ-панелью.</p>
+          <ul><li data-i18n="srv.sales">Продажи</li><li data-i18n="srv.auto">Автоматизация</li><li>Mini Apps</li></ul>
         </article>
         <article class="service tilt reveal-up">
           <div class="service__num">03</div>
           <div class="service__icon">
             <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M24 6l5 13h13l-10.5 8 4 13L24 32l-11.5 8 4-13L6 19h13z"/></svg>
           </div>
-          <h3>Дизайн</h3>
-          <p>UI/UX, айдентика, логотипы и визуал для соцсетей — стиль, который запоминается с первого взгляда.</p>
-          <ul><li>UI/UX</li><li>Брендинг</li><li>Соцсети</li></ul>
+          <h3 data-i18n="design">Дизайн</h3>
+          <p data-i18n="srv.3">UI/UX, айдентика, логотипы и визуал для соцсетей — стиль, который запоминается с первого взгляда.</p>
+          <ul><li>UI/UX</li><li data-i18n="mq.brand">Брендинг</li><li data-i18n="srv.social">Соцсети</li></ul>
         </article>
       </div>
     </section>
@@ -126,36 +133,35 @@
     <!-- WORKS -->
     <section class="section works" id="works">
       <div class="section__head">
-        <div class="section__label reveal-up">( 03 ) — Избранные работы</div>
-        <h2 class="section__title reveal-up">Портфолио</h2>
-        <p class="works__note reveal-up">Нажмите на проект, чтобы открыть живой сайт</p>
+        <div class="section__label reveal-up" data-i18n="works.label">( 03 ) — Избранные работы</div>
+        <h2 class="section__title reveal-up" data-i18n="works.title">Портфолио</h2>
+        <p class="works__note reveal-up" data-i18n="works.note">Нажмите на проект, чтобы открыть живой сайт</p>
       </div>
 
       <a href="https://storu-maison.vercel.app/" target="_blank" rel="noopener" class="feature reveal-up">
-        <div class="feature__badge"><span>★</span> Лучшая работа</div>
         <div class="feature__media">
           <img src="assets/works/storu-maison.jpg" alt="Сайт STORU Maison — мебель ручной работы" loading="lazy" />
           <div class="feature__shine"></div>
         </div>
         <div class="feature__body">
           <div>
-            <span class="feature__tag">Сайт · Интернет-магазин · 3D</span>
+            <span class="feature__tag" data-i18n="storu.tag">Сайт · Интернет-магазин · 3D</span>
             <h3>STORU Maison</h3>
-            <p>Сайт премиального бренда итальянской мебели: 3D-студия, коллекции, магазин и запись на приватную встречу.</p>
+            <p data-i18n="storu.p">Сайт премиального бренда итальянской мебели: 3D-студия, коллекции, магазин и запись на приватную встречу.</p>
           </div>
-          <span class="feature__cta">Открыть сайт <i>↗</i></span>
+          <span class="feature__cta" data-i18n="open">Открыть сайт <i>↗</i></span>
         </div>
       </a>
 
       <div class="works__grid">
         <a href="https://grandcoffee-psi.vercel.app/" target="_blank" rel="noopener" class="work reveal-up">
           <div class="work__media"><img src="assets/works/grandcoffee-psi.jpg" alt="Сайт Grand Coffee Place" loading="lazy" /></div>
-          <div class="work__info"><span>Сайт · Кофейня</span><h3>Grand Coffee Place</h3><p>Сеть кофеен с drive-thru 24/7 в Кишинёве, сайт на двух языках</p></div>
+          <div class="work__info"><span data-i18n="gc.tag">Сайт · Кофейня</span><h3>Grand Coffee Place</h3><p data-i18n="gc.p">Сеть кофеен с drive-thru 24/7 в Кишинёве, сайт на двух языках</p></div>
           <div class="work__arrow">↗</div>
         </a>
         <a href="https://shalfey-tau.vercel.app/" target="_blank" rel="noopener" class="work reveal-up">
           <div class="work__media"><img src="assets/works/shalfey-tau.jpg" alt="Сайт ателье красоты Шалфей" loading="lazy" /></div>
-          <div class="work__info"><span>Сайт · Салон красоты</span><h3>Шалфей</h3><p>Ателье красоты на Патриарших: услуги, цены, мастера, онлайн-запись</p></div>
+          <div class="work__info"><span data-i18n="sh.tag">Сайт · Салон красоты</span><h3>Шалфей</h3><p data-i18n="sh.p">Ателье красоты на Патриарших: услуги, цены, мастера, онлайн-запись</p></div>
           <div class="work__arrow">↗</div>
         </a>
       </div>
@@ -164,35 +170,35 @@
     <!-- PROCESS -->
     <section class="section process" id="process">
       <div class="section__head">
-        <div class="section__label reveal-up">( 04 ) — Процесс</div>
-        <h2 class="section__title reveal-up">Как я <i class="gold">работаю</i></h2>
+        <div class="section__label reveal-up" data-i18n="pr.label">( 04 ) — Процесс</div>
+        <h2 class="section__title reveal-up" data-i18n="pr.title">Как я <i class="gold">работаю</i></h2>
       </div>
       <div class="process__list">
-        <div class="step reveal-up"><span class="step__n">01</span><h3>Бриф</h3><p>Разбираемся в задаче, целях и аудитории. Собираю референсы.</p></div>
-        <div class="step reveal-up"><span class="step__n">02</span><h3>Дизайн</h3><p>Создаю концепцию и макеты. Согласовываем каждый экран.</p></div>
-        <div class="step reveal-up"><span class="step__n">03</span><h3>Разработка</h3><p>Пишу чистый код, добавляю анимации и интеграции.</p></div>
-        <div class="step reveal-up"><span class="step__n">04</span><h3>Запуск</h3><p>Тестирую, публикую и остаюсь на связи после релиза.</p></div>
+        <div class="step reveal-up"><span class="step__n">01</span><h3 data-i18n="pr.1">Бриф</h3><p data-i18n="pr.1p">Разбираемся в задаче, целях и аудитории. Собираю референсы.</p></div>
+        <div class="step reveal-up"><span class="step__n">02</span><h3 data-i18n="design">Дизайн</h3><p data-i18n="pr.2p">Создаю концепцию и макеты. Согласовываем каждый экран.</p></div>
+        <div class="step reveal-up"><span class="step__n">03</span><h3 data-i18n="pr.3">Разработка</h3><p data-i18n="pr.3p">Пишу чистый код, добавляю анимации и интеграции.</p></div>
+        <div class="step reveal-up"><span class="step__n">04</span><h3 data-i18n="pr.4">Запуск</h3><p data-i18n="pr.4p">Тестирую, публикую и остаюсь на связи после релиза.</p></div>
       </div>
     </section>
 
     <!-- CONTACT -->
     <section class="section contact" id="contact">
       <canvas id="contact3d" class="contact__canvas"></canvas>
-      <div class="section__label reveal-up">( 05 ) — Контакты</div>
+      <div class="section__label reveal-up" data-i18n="ct.label">( 05 ) — Контакты</div>
       <h2 class="contact__title">
-        <span class="line"><span class="word">Давайте создадим</span></span>
-        <span class="line"><span class="word italic gold">что-то великое</span></span>
+        <span class="line"><span class="word" data-i18n="ct.1">Обсудим</span></span>
+        <span class="line"><span class="word italic gold" data-i18n="ct.2">ваш проект</span></span>
       </h2>
       <div class="free reveal-up">
         <span class="free__icon">✦</span>
-        <div><b>Консультация — бесплатно</b><p>Обсудим задачу, сроки и стоимость. Ни к чему не обязывает.</p></div>
+        <div><b data-i18n="free.b">Консультация — бесплатно</b><p data-i18n="free.p">Обсудим задачу, сроки и стоимость. Ни к чему не обязывает.</p></div>
       </div>
       <div class="contacts reveal-up">
         <a href="https://t.me/username" target="_blank" rel="noopener" class="contact-card magnetic">
           <span class="contact-card__label">Telegram</span><b>@username</b>
         </a>
         <a href="tel:+70000000000" class="contact-card magnetic">
-          <span class="contact-card__label">Телефон</span><b>+7 000 000-00-00</b>
+          <span class="contact-card__label" data-i18n="ct.phone">Телефон</span><b>+7 000 000-00-00</b>
         </a>
         <a href="https://wa.me/70000000000" target="_blank" rel="noopener" class="contact-card magnetic">
           <span class="contact-card__label">WhatsApp</span><b>+7 000 000-00-00</b>
@@ -201,15 +207,15 @@
           <span class="contact-card__label">Viber</span><b>+7 000 000-00-00</b>
         </a>
         <a href="mailto:hello@example.com" class="contact-card magnetic">
-          <span class="contact-card__label">Почта</span><b>hello@example.com</b>
+          <span class="contact-card__label" data-i18n="ct.mail">Почта</span><b>hello@example.com</b>
         </a>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <span>© 2026 BROK. Все права защищены.</span>
-    <a href="#top" class="magnetic">Наверх ↑</a>
+    <span data-i18n="ft.rights">© 2026 BROK. Все права защищены.</span>
+    <a href="#top" class="magnetic" data-i18n="ft.top">Наверх ↑</a>
   </footer>
 
   <script type="importmap">

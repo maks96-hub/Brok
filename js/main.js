@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { RO } from "./i18n.js";
 
 const isTouch = matchMedia("(hover: none)").matches;
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -104,7 +105,7 @@ document.querySelectorAll(".reveal-up, .step, .contact__title").forEach((el, i) 
 });
 
 /* ---------------- Word-by-word text light ---------------- */
-document.querySelectorAll(".split-words").forEach((el) => {
+function splitWords(el) {
   const walk = (node) => {
     [...node.childNodes].forEach((n) => {
       if (n.nodeType === 3) {
@@ -119,16 +120,43 @@ document.querySelectorAll(".split-words").forEach((el) => {
     });
   };
   walk(el);
-  const words = el.querySelectorAll(".w");
-  const update = () => {
-    const r = el.getBoundingClientRect();
-    const progress = (innerHeight * 0.85 - r.top) / (r.height + innerHeight * 0.35);
-    const lit = Math.floor(Math.max(0, Math.min(1, progress)) * words.length);
-    words.forEach((w, i) => w.classList.toggle("lit", i < lit));
-  };
-  addEventListener("scroll", update, { passive: true });
-  update();
-});
+  el._words = el.querySelectorAll(".w");
+  updateWords(el);
+}
+function updateWords(el) {
+  const words = el._words || [];
+  const r = el.getBoundingClientRect();
+  const progress = (innerHeight * 0.85 - r.top) / (r.height + innerHeight * 0.35);
+  const lit = Math.floor(Math.max(0, Math.min(1, progress)) * words.length);
+  words.forEach((w, i) => w.classList.toggle("lit", i < lit));
+}
+const splitEls = document.querySelectorAll(".split-words");
+addEventListener("scroll", () => splitEls.forEach(updateWords), { passive: true });
+
+/* ---------------- Language (RU / RO) ---------------- */
+const i18nEls = document.querySelectorAll("[data-i18n]");
+i18nEls.forEach((el) => (el._ru = el.innerHTML));
+const META = {
+  ru: { title: document.title, desc: document.querySelector('meta[name="description"]').content },
+  ro: { title: "BROK — Studio digital", desc: "Portofoliu: site-uri, boți și design de nivel premium." },
+};
+function setLang(lang) {
+  if (lang !== "ro") lang = "ru";
+  document.documentElement.lang = lang;
+  document.title = META[lang].title;
+  document.querySelector('meta[name="description"]').content = META[lang].desc;
+  i18nEls.forEach((el) => {
+    el.innerHTML = lang === "ro" && RO[el.dataset.i18n] ? RO[el.dataset.i18n] : el._ru;
+  });
+  splitEls.forEach(splitWords);
+  document.querySelectorAll("#lang button").forEach((b) => b.classList.toggle("active", b.dataset.lang === lang));
+  document.getElementById("lang").dataset.active = lang;
+  try { localStorage.setItem("lang", lang); } catch (e) {}
+}
+document.querySelectorAll("#lang button").forEach((b) => b.addEventListener("click", () => setLang(b.dataset.lang)));
+let startLang = "ru";
+try { startLang = localStorage.getItem("lang") || ((navigator.language || "").startsWith("ro") ? "ro" : "ru"); } catch (e) {}
+setLang(startLang);
 
 /* ---------------- Counters ---------------- */
 const cio = new IntersectionObserver((entries) => {
