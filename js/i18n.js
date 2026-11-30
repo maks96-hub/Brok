@@ -10,7 +10,7 @@ export const RO = {
   "h.1": "Creez",
   "h.2": "lux",
   "h.3": "digital",
-  "hero.sub": "Site-uri, boți Telegram și design premium — pentru branduri care nu se mulțumesc cu „obișnuit”.",
+  "hero.sub": "Site-uri, aplicații, boți Telegram și design premium — pentru branduri care nu se mulțumesc cu „obișnuit”.",
   "btn.works": "Vezi lucrările",
   "btn.contact": "Contactează-mă",
   "meta.spec": "Specializare",
@@ -86,8 +86,8 @@ export const RO = {
   "faq.3a": "Da. Designul îl aprobăm pe ecrane, așa că modificările se fac înainte de dezvoltare — fără costuri în plus.",
   "faq.4": "Ajutați cu domeniul și hostingul?",
   "faq.4a": "Da, vă ajut să alegeți și să conectați domeniul, public site-ul și configurez totul.",
-  "faq.5": "Lucrați la distanță?",
-  "faq.5a": "Da. Comunicăm pe Telegram, WhatsApp sau Viber — nu trebuie să mergeți nicăieri.",
+  "faq.5": "Lucrați online?",
+  "faq.5a": "Da, în principal lucrez online: comunicăm pe Telegram, WhatsApp sau Viber. Dacă doriți, ne putem întâlni și personal.",
   "faq.label": "( 05 ) — Întrebări",
   "faq.title": "Întrebări <i class=\"gold\">frecvente</i>",
   "of.title": "Cerere rapidă",
@@ -106,5 +106,9 @@ export const RO = {
   "of.wa": "Bună ziua! Mă numesc {name}. Sunt interesat(ă) de: {type}.",
   "of.wa2": "Detalii: {msg}",
   "fab": "Scrie-mi",
-  "nav.faq": "Întrebări"
+  "nav.faq": "Întrebări",
+  "srv.app": "Aplicații",
+  "srv.4": "Aplicații mobile și web pentru iOS și Android: de la idee și design până la publicare.",
+  "mq.app": "Aplicații",
+  "of.app": "Aplicație"
 };
