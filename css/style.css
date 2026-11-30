@@ -85,7 +85,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 .header.scrolled { padding-top: 14px; padding-bottom: 14px; background: rgba(7,7,10,.6); backdrop-filter: blur(16px); border-bottom: 1px solid var(--line); }
 .header.hidden { transform: translateY(-100%); }
-.logo { font-family: var(--serif); font-size: 28px; letter-spacing: .15em; font-weight: 600; }
+.logo { position: relative; z-index: 2; font-family: var(--serif); font-size: 28px; letter-spacing: .15em; font-weight: 600; }
 .logo span { color: var(--gold); }
 .nav { display: flex; gap: 36px; }
 .nav__link { font-size: 14px; position: relative; color: #cfc9bc; transition: color .3s; }
@@ -98,6 +98,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .lang button.active { color: #0b0904; }
 .lang__pill { position: absolute; top: 4px; left: 4px; width: 44px; height: 34px; border-radius: 100px; background: linear-gradient(135deg, var(--gold-2), var(--gold) 50%, var(--gold-3)); box-shadow: 0 6px 20px -6px rgba(212,175,106,.7); transition: transform .6s var(--ease); }
 .lang[data-active="ro"] .lang__pill { transform: translateX(44px); }
+.header.menu-open { backdrop-filter: none; -webkit-backdrop-filter: none; background: transparent; border-color: transparent; transform: none; }
 .burger { display: none; width: 40px; height: 40px; position: relative; }
 .burger span { position: absolute; left: 8px; right: 8px; height: 1px; background: var(--text); transition: transform .4s var(--ease); }
 .burger span:first-child { top: 16px; } .burger span:last-child { top: 23px; }
@@ -301,7 +302,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .burger { display: block; z-index: 2; }
   .nav {
     position: fixed; inset: 0; flex-direction: column; align-items: center; justify-content: center; gap: 28px;
-    background: rgba(7,7,10,.96); backdrop-filter: blur(20px);
+    background: #050507;
     clip-path: circle(0 at calc(100% - 40px) 40px); transition: clip-path .8s var(--ease);
   }
   .nav.open { clip-path: circle(150% at calc(100% - 40px) 40px); }
