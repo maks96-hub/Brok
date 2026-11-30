@@ -37,7 +37,7 @@ if (!isTouch) {
     cursor.style.transform = `translate(${cx}px, ${cy}px)`;
     requestAnimationFrame(loop);
   })();
-  document.querySelectorAll("a, button, .work, .service").forEach((el) => {
+  document.querySelectorAll("a, button, .work, .service, .feature").forEach((el) => {
     el.addEventListener("mouseenter", () => cursor.classList.add("hover"));
     el.addEventListener("mouseleave", () => cursor.classList.remove("hover"));
   });
@@ -145,20 +145,6 @@ const cio = new IntersectionObserver((entries) => {
   });
 }, { threshold: 0.5 });
 document.querySelectorAll(".counter").forEach((c) => cio.observe(c));
-
-/* ---------------- Filters ---------------- */
-document.querySelectorAll(".filter").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    document.querySelectorAll(".filter").forEach((b) => b.classList.remove("active"));
-    btn.classList.add("active");
-    const f = btn.dataset.filter;
-    document.querySelectorAll(".work").forEach((w) => {
-      const show = f === "all" || w.dataset.cat === f;
-      w.classList.toggle("hide", !show);
-      if (show) { w.classList.remove("in"); requestAnimationFrame(() => requestAnimationFrame(() => w.classList.add("in"))); }
-    });
-  });
-});
 
 /* ---------------- 3D: Hero ---------------- */
 function heroScene() {
