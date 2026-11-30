@@ -38,7 +38,7 @@ if (!isTouch) {
     cursor.style.transform = `translate(${cx}px, ${cy}px)`;
     requestAnimationFrame(loop);
   })();
-  document.querySelectorAll("a, button, .work, .service, .feature").forEach((el) => {
+  document.querySelectorAll("a, button, .work, .service, .feature, summary, input, textarea").forEach((el) => {
     el.addEventListener("mouseenter", () => cursor.classList.add("hover"));
     el.addEventListener("mouseleave", () => cursor.classList.remove("hover"));
   });
@@ -139,6 +139,8 @@ addEventListener("scroll", () => splitEls.forEach(updateWords), { passive: true 
 /* ---------------- Language (RU / RO) ---------------- */
 const i18nEls = document.querySelectorAll("[data-i18n]");
 i18nEls.forEach((el) => (el._ru = el.innerHTML));
+const phEls = document.querySelectorAll("[data-i18n-ph]");
+phEls.forEach((el) => (el._ru = el.placeholder));
 const META = {
   ru: { title: document.title, desc: document.querySelector('meta[name="description"]').content },
   ro: { title: "BROK Studio — site-uri, boți, design", desc: "Portofoliu: site-uri, boți și design de nivel premium." },
@@ -150,6 +152,9 @@ function setLang(lang) {
   document.querySelector('meta[name="description"]').content = META[lang].desc;
   i18nEls.forEach((el) => {
     el.innerHTML = lang === "ro" && RO[el.dataset.i18n] ? RO[el.dataset.i18n] : el._ru;
+  });
+  phEls.forEach((el) => {
+    el.placeholder = lang === "ro" && RO[el.dataset.i18nPh] ? RO[el.dataset.i18nPh] : el._ru;
   });
   splitEls.forEach(splitWords);
   document.querySelectorAll("#lang button").forEach((b) => b.classList.toggle("active", b.dataset.lang === lang));
@@ -176,6 +181,35 @@ const cio = new IntersectionObserver((entries) => {
   });
 }, { threshold: 0.5 });
 document.querySelectorAll(".counter").forEach((c) => cio.observe(c));
+
+/* ---------------- Quick order form ---------------- */
+const chips = document.querySelectorAll("#ofType .chip");
+chips.forEach((c) => c.addEventListener("click", () => {
+  chips.forEach((x) => x.classList.remove("active")); c.classList.add("active");
+}));
+document.getElementById("orderForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const ro = document.documentElement.lang === "ro";
+  const name = document.getElementById("ofName").value.trim();
+  const msg = document.getElementById("ofMsg").value.trim();
+  const type = document.querySelector("#ofType .chip.active").textContent.trim();
+  let text = ro ? RO["of.wa"].replace("{name}", name).replace("{type}", type)
+                : `Здравствуйте! Меня зовут ${name}. Интересует: ${type}.`;
+  if (msg) text += "\n" + (ro ? RO["of.wa2"].replace("{msg}", msg) : `Подробнее: ${msg}`);
+  location.href = "https://wa.me/37360299020?text=" + encodeURIComponent(text);
+});
+
+/* ---------------- Floating contact button ---------------- */
+const fab = document.getElementById("fab");
+document.getElementById("fabBtn").addEventListener("click", () => fab.classList.toggle("open"));
+document.addEventListener("click", (e) => { if (!fab.contains(e.target)) fab.classList.remove("open"); });
+const contactSec = document.getElementById("contact");
+addEventListener("scroll", () => {
+  const r = contactSec.getBoundingClientRect();
+  const show = scrollY > innerHeight * 0.8 && r.top > innerHeight * 0.6;
+  fab.classList.toggle("show", show);
+  if (!show) fab.classList.remove("open");
+}, { passive: true });
 
 /* ---------------- 3D: Hero ---------------- */
 function heroScene() {
