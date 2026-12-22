@@ -537,3 +537,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .order__wa { width: 100%; margin-top: 4px; border-color: rgba(94,224,138,.5); }
 .order__wa[hidden] { display: none; }
 .order__wa::before { background: #5ee08a; }
+
+/* Wide work card */
+.work--wide { grid-column: 1 / -1; }
+.work--wide .work__media { aspect-ratio: 21 / 9; }
+.work--wide .work__media img { object-position: center 35%; }
+@media (max-width: 860px) { .work--wide .work__media { aspect-ratio: 16 / 10; } }
