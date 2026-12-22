@@ -25,25 +25,8 @@ const loadTimer = setInterval(() => {
   }
 }, 70);
 
-/* ---------------- Cursor ---------------- */
+/* ---------------- Hover effects ---------------- */
 if (!isTouch) {
-  const cursor = document.getElementById("cursor");
-  const dot = document.getElementById("cursorDot");
-  let mx = innerWidth / 2, my = innerHeight / 2, cx = mx, cy = my;
-  addEventListener("mousemove", (e) => {
-    mx = e.clientX; my = e.clientY;
-    dot.style.transform = `translate(${mx}px, ${my}px)`;
-  });
-  (function loop() {
-    cx += (mx - cx) * 0.15; cy += (my - cy) * 0.15;
-    cursor.style.transform = `translate(${cx}px, ${cy}px)`;
-    requestAnimationFrame(loop);
-  })();
-  document.querySelectorAll("a, button, .work, .service, .feature, summary, input, textarea").forEach((el) => {
-    el.addEventListener("mouseenter", () => cursor.classList.add("hover"));
-    el.addEventListener("mouseleave", () => cursor.classList.remove("hover"));
-  });
-
   /* Magnetic */
   document.querySelectorAll(".magnetic").forEach((el) => {
     el.style.transition = "transform .6s cubic-bezier(.19,1,.22,1)";
