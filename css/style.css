@@ -524,4 +524,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .work--wide { grid-column: 1 / -1; }
 .work--wide .work__media { aspect-ratio: 21 / 9; }
 .work--wide .work__media img { object-position: center 35%; }
+.work--tall .work__media { aspect-ratio: 2 / 1; }
+.work--tall .work__media img { object-position: center 54%; }
 @media (max-width: 860px) { .work--wide .work__media { aspect-ratio: 16 / 10; } }
