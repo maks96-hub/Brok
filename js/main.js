@@ -392,78 +392,13 @@ function contactScene() {
   })();
 }
 
-/* ---------------- 3D: Globe ---------------- */
-function globeScene() {
-  const canvas = document.getElementById("globe3d");
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
-  camera.position.set(0, 0, 8.4);
-  const globe = new THREE.Group(); scene.add(globe);
-  globe.rotation.x = 0.55;
-  const R = 2;
-  const ll = (lat, lon, r = R) => {
-    const phi = (90 - lat) * Math.PI / 180, th = (lon + 180) * Math.PI / 180;
-    return new THREE.Vector3(-r * Math.sin(phi) * Math.cos(th), r * Math.cos(phi), r * Math.sin(phi) * Math.sin(th));
-  };
-  // dotted sphere (fibonacci)
-  const N = 2600, pos = new Float32Array(N * 3);
-  for (let i = 0; i < N; i++) {
-    const y = 1 - (i / (N - 1)) * 2, r = Math.sqrt(1 - y * y), t = i * 2.399963;
-    pos[i * 3] = Math.cos(t) * r * R; pos[i * 3 + 1] = y * R; pos[i * 3 + 2] = Math.sin(t) * r * R;
-  }
-  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-  globe.add(new THREE.Points(g, new THREE.PointsMaterial({ color: 0xd4af6a, size: 0.028, transparent: true, opacity: 0.75 })));
-  globe.add(new THREE.Mesh(new THREE.SphereGeometry(R * 0.985, 48, 48), new THREE.MeshBasicMaterial({ color: 0x0b0b10, transparent: true, opacity: 0.85 })));
-  const halo = new THREE.Mesh(new THREE.SphereGeometry(R * 1.07, 48, 48), new THREE.ShaderMaterial({
-    transparent: true, side: THREE.BackSide, depthWrite: false,
-    vertexShader: "varying vec3 vN; void main(){ vN = normalize(normalMatrix * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }",
-    fragmentShader: "varying vec3 vN; void main(){ float i = pow(max(0.0, 0.7 - dot(vN, vec3(0.0,0.0,1.0))), 2.5) * 0.55; gl_FragColor = vec4(0.83,0.69,0.42,1.0) * i; }",
-  }));
-  scene.add(halo);
-  // cities + arcs from Chișinău
-  const home = [47.0, 28.85];
-  const cities = [[51.5, -0.1], [40.7, -74], [48.85, 2.35], [52.5, 13.4], [25.2, 55.3], [55.75, 37.6], [41.0, 28.97], [35.7, 139.7], [-33.9, 151.2], [43.65, -79.4], [44.43, 26.1], [-23.5, -46.6]];
-  const pinMat = new THREE.MeshBasicMaterial({ color: 0xf5dfa8 });
-  const homePin = new THREE.Mesh(new THREE.SphereGeometry(0.06, 16, 16), new THREE.MeshBasicMaterial({ color: 0x5ee08a }));
-  homePin.position.copy(ll(...home, R * 1.01)); globe.add(homePin);
-  const ring = new THREE.Mesh(new THREE.RingGeometry(0.08, 0.1, 32), new THREE.MeshBasicMaterial({ color: 0x5ee08a, transparent: true, side: THREE.DoubleSide }));
-  ring.position.copy(homePin.position); ring.lookAt(0, 0, 0); globe.add(ring);
-  const arcs = [];
-  cities.forEach((c, i) => {
-    const p = new THREE.Mesh(new THREE.SphereGeometry(0.035, 12, 12), pinMat);
-    p.position.copy(ll(...c, R * 1.01)); globe.add(p);
-    const a = ll(...home), b = ll(...c);
-    const mid = a.clone().add(b).multiplyScalar(0.5).normalize().multiplyScalar(R + a.distanceTo(b) * 0.35);
-    const curve = new THREE.QuadraticBezierCurve3(a, mid, b);
-    const geo = new THREE.BufferGeometry().setFromPoints(curve.getPoints(80));
-    const mat = new THREE.LineBasicMaterial({ color: 0xd4af6a, transparent: true, opacity: 0.7 });
-    const line = new THREE.Line(geo, mat); geo.setDrawRange(0, 0); globe.add(line);
-    arcs.push({ geo, mat, offset: i * 0.6 });
-  });
-  const resize = () => {
-    const w = canvas.clientWidth, h = canvas.clientHeight;
-    renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
-  };
-  addEventListener("resize", resize); resize();
-  let visible = false;
-  new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(canvas);
-  const clock = new THREE.Clock();
-  (function render() {
-    requestAnimationFrame(render);
-    if (!visible) return;
-    const t = clock.getElapsedTime() * (reduced ? 0.1 : 1);
-    globe.rotation.y = -2.07 + Math.sin(t * 0.18) * 0.55;
-    arcs.forEach((a) => {
-      const k = ((t * 0.35 + a.offset) % 4) / 4; // 0..1 cycle
-      const grow = Math.min(1, k * 2.2);
-      a.geo.setDrawRange(0, Math.floor(grow * 81));
-      a.mat.opacity = k < 0.75 ? 0.75 : 0.75 * (1 - (k - 0.75) / 0.25);
-    });
-    const s = 1 + ((t * 0.8) % 1) * 2.5; ring.scale.setScalar(s); ring.material.opacity = 1 - ((t * 0.8) % 1);
-    renderer.render(scene, camera);
-  })();
-}
+/* ---------------- 3D: Globe (loaded when the section is near) ---------------- */
+const globeCanvas = document.getElementById("globe3d");
+const globeIO = new IntersectionObserver(([e]) => {
+  if (!e.isIntersecting) return;
+  globeIO.disconnect();
+  import("./globe.js").then((m) => m.initGlobe(globeCanvas)).catch((err) => console.warn("Globe unavailable", err));
+}, { rootMargin: "900px 0px" });
+globeIO.observe(globeCanvas);
 
-try { heroScene(); contactScene(); globeScene(); } catch (e) { console.warn("WebGL unavailable", e); }
+try { heroScene(); contactScene(); } catch (e) { console.warn("WebGL unavailable", e); }
