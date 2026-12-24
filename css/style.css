@@ -420,9 +420,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .process .step:nth-child(3)::before { background: linear-gradient(90deg, var(--emerald), #8fd9c1); }
 
 /* Cool glows to break the gold-only palette */
-.about { overflow: hidden; }
+.about { overflow: hidden; overflow: clip; }
 .about::before { content: ""; position: absolute; width: 55vw; height: 55vw; left: -18vw; top: -10vw; border-radius: 50%; background: radial-gradient(circle, rgba(111,143,216,.16), transparent 62%); filter: blur(30px); pointer-events: none; animation: drift 18s ease-in-out infinite alternate; }
-.works { overflow: hidden; }
+.works { overflow: hidden; overflow: clip; }
 .works::before { content: ""; position: absolute; width: 50vw; height: 50vw; right: -18vw; top: 8%; border-radius: 50%; background: radial-gradient(circle, rgba(63,174,140,.12), transparent 62%); filter: blur(30px); pointer-events: none; animation: drift 22s ease-in-out infinite alternate-reverse; }
 .works > * { position: relative; }
 @keyframes drift { to { transform: translate(6vw, 4vw) scale(1.1); } }
@@ -453,7 +453,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .stat__inf { background: linear-gradient(110deg, var(--gold-3), var(--gold-2) 50%, var(--gold)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
 /* Worldwide */
-.world { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; overflow: hidden; }
+.world { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; overflow: hidden; overflow: clip; }
 .world__text { position: relative; z-index: 1; }
 .world__p { color: #b8b2a5; font-size: 17px; line-height: 1.6; max-width: 520px; margin-top: 24px; }
 .world__chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
@@ -527,3 +527,30 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .work--tall .work__media { aspect-ratio: 2 / 1; }
 .work--tall .work__media img { object-position: center 54%; }
 @media (max-width: 860px) { .work--wide .work__media { aspect-ratio: 16 / 10; } }
+
+/* Bot card: video with step captions */
+.work--video .work__media { position: relative; aspect-ratio: 2 / 1; background: #0a0d14; }
+.work--video video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.botcap { position: absolute; left: clamp(28px, 4.4vw, 64px); top: 0; width: 38%; aspect-ratio: 19 / 25; display: flex; flex-direction: column; justify-content: center; pointer-events: none; }
+.botcap__i { position: absolute; left: 0; right: 0; top: 50%; opacity: 0; transform: translateY(calc(-50% + 18px)); transition: opacity .35s, transform .6s var(--ease); }
+.botcap__i.on { opacity: 1; transform: translateY(-50%); }
+.botcap__i b { display: block; font-family: var(--serif); font-weight: 500; font-size: clamp(34px, 4.3vw, 62px); line-height: 1; letter-spacing: -.01em; color: var(--text); }
+.botcap__i span { display: block; margin-top: 14px; font-size: 16px; line-height: 1.5; color: #a9bfd4; }
+.botcap__dots { position: absolute; left: 0; bottom: 12%; display: flex; gap: 6px; }
+.botcap__dots i { width: 22px; height: 3px; border-radius: 3px; background: rgba(255,255,255,.16); transition: background .4s; }
+.botcap__dots i.on { background: #5ab9fc; }
+.vidbtn { position: absolute; right: 18px; bottom: 18px; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: rgba(8,10,15,.62); border: 1px solid rgba(255,255,255,.2); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: background .3s; }
+.vidbtn:hover { background: rgba(90,185,252,.35); }
+.vidbtn svg { width: 20px; height: 20px; }
+.vidbtn .i-pause, .is-playing .vidbtn .i-play { display: none; }
+.is-playing .vidbtn .i-pause { display: block; }
+@media (max-width: 860px) {
+  .work--video .work__media { aspect-ratio: 4 / 5; }
+  .botcap { position: relative; left: 0; width: auto; aspect-ratio: auto; height: 112px; margin: 0 22px; border-bottom: 1px solid var(--line); }
+  .botcap__i { top: 20px; transform: translateY(12px); }
+  .botcap__i.on { transform: none; }
+  .botcap__i b { font-size: 28px; }
+  .botcap__i span { margin-top: 5px; font-size: 14px; }
+  .botcap__dots { bottom: 14px; }
+  .botcap__dots i { width: 18px; }
+}
