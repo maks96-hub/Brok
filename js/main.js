@@ -410,11 +410,11 @@ function contactScene() {
   const pick = () => {
     const name = `assets/bot/bot-${small.matches ? "card" : "wide"}`;
     if (video.dataset.src === name) return;
-    video.dataset.src = name; video.poster = name + ".jpg"; video.src = name + ".mp4";
+    video.dataset.src = name; video.poster = name + ".webp"; video.src = name + ".mp4";
   };
   const play = () => { if (!stopped) video.play().catch(() => {}); };
-  const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) { near.disconnect(); pick(); small.addEventListener("change", () => { pick(); play(); }); } }, { rootMargin: "800px 0px" });
-  near.observe(card);
+  addEventListener("load", pick); // cover image early; the video itself waits until it plays (preload="none")
+  small.addEventListener("change", () => { pick(); if (card.classList.contains("is-playing")) play(); });
   new IntersectionObserver(([e]) => { if (e.isIntersecting) { pick(); play(); } else video.pause(); }, { threshold: 0.3 }).observe(video);
   video.addEventListener("play", () => card.classList.add("is-playing"));
   video.addEventListener("pause", () => card.classList.remove("is-playing"));
