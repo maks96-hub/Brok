@@ -392,6 +392,37 @@ function contactScene() {
   })();
 }
 
+/* ---------------- Portfolio: bot video ---------------- */
+(() => {
+  const card = document.getElementById("botCard"), video = document.getElementById("botVideo"), btn = document.getElementById("botPlay");
+  const caps = document.querySelectorAll("#botCaps .botcap__i"), dots = document.querySelectorAll("#botCaps i");
+  const CUES = [0, 4.2, 6.0, 10.8, 15.2, 18.75, 21.35]; // seconds: when each step starts in the video
+  let cur = -1, stopped = reduced; // stopped: paused by the visitor (or by the reduced-motion setting)
+  const step = () => {
+    let i = CUES.length - 1;
+    while (i > 0 && video.currentTime < CUES[i]) i--;
+    if (i === cur) return;
+    cur = i;
+    caps.forEach((c, k) => c.classList.toggle("on", k === i));
+    dots.forEach((d, k) => d.classList.toggle("on", k <= i));
+  };
+  const small = matchMedia("(max-width: 860px)");
+  const pick = () => {
+    const name = `assets/bot/bot-${small.matches ? "card" : "wide"}`;
+    if (video.dataset.src === name) return;
+    video.dataset.src = name; video.poster = name + ".jpg"; video.src = name + ".mp4";
+  };
+  const play = () => { if (!stopped) video.play().catch(() => {}); };
+  const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) { near.disconnect(); pick(); small.addEventListener("change", () => { pick(); play(); }); } }, { rootMargin: "800px 0px" });
+  near.observe(card);
+  new IntersectionObserver(([e]) => { if (e.isIntersecting) { pick(); play(); } else video.pause(); }, { threshold: 0.3 }).observe(video);
+  video.addEventListener("play", () => card.classList.add("is-playing"));
+  video.addEventListener("pause", () => card.classList.remove("is-playing"));
+  video.addEventListener("timeupdate", step); video.addEventListener("seeked", step);
+  btn.addEventListener("click", () => { stopped = !video.paused; if (stopped) video.pause(); else video.play().catch(() => {}); });
+  step();
+})();
+
 /* ---------------- 3D: Globe (loaded when the section is near) ---------------- */
 const globeCanvas = document.getElementById("globe3d");
 const globeIO = new IntersectionObserver(([e]) => {
