@@ -539,6 +539,12 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .botcap__dots { position: absolute; left: 0; bottom: 12%; display: flex; gap: 6px; }
 .botcap__dots i { width: 22px; height: 3px; border-radius: 3px; background: rgba(255,255,255,.16); transition: background .4s; }
 .botcap__dots i.on { background: #5ab9fc; }
+.botlink { position: absolute; right: 32px; bottom: 32px; display: grid; grid-template-columns: auto auto; column-gap: 12px; align-items: center; padding: 13px 26px 13px 20px; border-radius: 100px; background: #5ab9fc; color: #07121d; transition: background .3s, transform .5s var(--ease); }
+.botlink:hover { background: #86ccff; transform: translateY(-2px); }
+.botlink svg { grid-row: 1 / 3; width: 26px; height: 26px; }
+.botlink b { font-size: 15px; font-weight: 700; line-height: 1.2; }
+.botlink small { font-size: 12.5px; font-weight: 500; line-height: 1.3; opacity: .75; }
+.work--video .work__info { padding-right: 270px; }
 .vidbtn { position: absolute; right: 18px; bottom: 18px; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: rgba(8,10,15,.62); border: 1px solid rgba(255,255,255,.2); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: background .3s; }
 .vidbtn:hover { background: rgba(90,185,252,.35); }
 .vidbtn svg { width: 20px; height: 20px; }
@@ -546,6 +552,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .is-playing .vidbtn .i-pause { display: block; }
 @media (max-width: 860px) {
   .work--video .work__media { aspect-ratio: 4 / 5; }
+  .work--video .work__info { padding: 22px 22px 18px; }
+  .botlink { position: static; margin: 0 22px 26px; justify-content: center; }
   .botcap { position: relative; left: 0; width: auto; aspect-ratio: auto; height: 112px; margin: 0 22px; border-bottom: 1px solid var(--line); }
   .botcap__i { top: 20px; transform: translateY(12px); }
   .botcap__i.on { transform: none; }
